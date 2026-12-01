@@ -1,10 +1,18 @@
 ---
+import {createImageUrlBuilder} from '@sanity/image-url'
 import SiteLayout from '../layouts/SiteLayout.astro'
 import {fetchRequired, paragraphs} from '../lib/content'
 import {ABOUT_PAGE_QUERY} from '../lib/queries'
 import type {AboutPage} from '../lib/types'
 
 const page = await fetchRequired<AboutPage>(ABOUT_PAGE_QUERY, 'About Sheldon')
+const imageBuilder = createImageUrlBuilder({
+  projectId: import.meta.env.PUBLIC_SANITY_PROJECT_ID,
+  dataset: import.meta.env.PUBLIC_SANITY_DATASET || 'production',
+})
+const portraitImageUrl = page.portraitImage?.asset
+  ? imageBuilder.image(page.portraitImage).width(960).url()
+  : '/assets/profile_looking_straight.jpeg'
 ---
 
 <SiteLayout
@@ -21,7 +29,7 @@ const page = await fetchRequired<AboutPage>(ABOUT_PAGE_QUERY, 'About Sheldon')
           <h1>{page.heading}</h1>
           <p>{page.intro}</p>
           <figure class="bio-portrait">
-            <img src="/assets/profile_looking_straight.jpeg" alt={page.portraitAlt}>
+            <img src={portraitImageUrl} alt={page.portraitAlt}>
             <figcaption>Sheldon Williams</figcaption>
           </figure>
           <p>{page.introFollowup}</p>

@@ -8,9 +8,8 @@ const singletonTitles: Record<string, string> = {
   pricingPage: 'Pricing Page',
   classOfferingsPage: 'Class Offerings Page',
   introSessionPage: 'Intro Session Page',
-  customRoutinePage: 'Custom Routine Page',
+  customRoutinePage: 'Custom Studio',
   deskDecompressPage: 'Desk Decompress Page',
-  freeResource: 'Free Reset Resource',
 }
 
 export const structure: StructureResolver = (S) =>

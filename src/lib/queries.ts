@@ -11,8 +11,7 @@ export const SITE_SETTINGS_QUERY = defineQuery(`
     siteName,
     logoPath,
     logoAlt,
-    bookingUrl,
-    bookingLabel,
+    cssBookingURL,
     email,
     phone,
     address,
@@ -47,10 +46,22 @@ export const HOME_PAGE_QUERY = defineQuery(`
     aboutEyebrow,
     aboutHeading,
     aboutText,
-    aboutImageAlt,
+    aboutImage {asset, alt, crop, hotspot},
+    resetEyebrow,
+    resetHeading,
+    resetDescription,
+    resetVideoUrl,
+    resetPdfUrl,
+    resetButtonText,
+    resetButtonUrl,
+    resetImageAlt,
     bookingEyebrow,
     bookingHeading,
     bookingText,
+    bookingPrimaryButtonText,
+    bookingPrimaryButtonUrl,
+    bookingSecondaryButtonText,
+    bookingSecondaryButtonUrl,
     contactEyebrow,
     contactHeading
   }
@@ -63,6 +74,7 @@ export const ABOUT_PAGE_QUERY = defineQuery(`
     heading,
     intro,
     introFollowup,
+    portraitImage {asset, crop, hotspot},
     portraitAlt,
     storyHeading,
     storyBody,
@@ -85,6 +97,8 @@ export const PRICING_PAGE_QUERY = defineQuery(`
     eyebrow,
     heading,
     packageNote,
+    groupTrainingButtonText,
+    sessionEyebrow,
     sessionHeading,
     sessionText,
     sessionPoints,
@@ -100,10 +114,12 @@ export const CLASS_OFFERINGS_PAGE_QUERY = defineQuery(`
     heading,
     subtitle,
     intro,
-    scheduleHeading,
-    scheduleUrl,
     trialOfferLabel,
     trialOfferUrl,
+    scheduleButtonText,
+    scheduleUrl,
+    scheduleEyebrow,
+    scheduleHeading,
     locationLabel,
     locationUrl,
     packsHeading,
@@ -125,9 +141,12 @@ export const INTRO_SESSION_PAGE_QUERY = defineQuery(`
     intakePoints[] {title, body},
     assessmentNote,
     nextHeading,
+    nextEyebrow,
     nextText,
     nextBookingLabel,
-    aboutLabel
+    nextBookingUrl,
+    aboutLabel,
+    aboutUrl
   }
 `)
 
@@ -148,7 +167,9 @@ export const CUSTOM_ROUTINE_PAGE_QUERY = defineQuery(`
     closingHeading,
     closingText,
     primaryCtaLabel,
-    secondaryCtaLabel
+    primaryCtaUrl,
+    secondaryCtaLabel,
+    secondaryCtaUrl
   }
 `)
 
@@ -172,19 +193,6 @@ export const DESK_DECOMPRESS_PAGE_QUERY = defineQuery(`
     priceText,
     primaryCtaLabel,
     secondaryCtaLabel
-  }
-`)
-
-export const FREE_RESOURCE_QUERY = defineQuery(`
-  *[_id == "freeResource"][0] {
-    eyebrow,
-    heading,
-    description,
-    videoUrl,
-    pdfUrl,
-    ctaLabel,
-    ctaUrl,
-    imageAlt
   }
 `)
 

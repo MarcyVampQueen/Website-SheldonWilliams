@@ -25,10 +25,27 @@ export interface HomePage extends ContentPage {
   aboutEyebrow: string
   aboutHeading: string
   aboutText: string
-  aboutImageAlt: string
+  aboutImage: {
+    asset: {_ref: string; _type: 'reference'} | null
+    alt: string
+    crop?: {top?: number; bottom?: number; left?: number; right?: number} | null
+    hotspot?: {x?: number; y?: number; width?: number; height?: number} | null
+  } | null
+  resetEyebrow: string
+  resetHeading: string
+  resetDescription: string
+  resetVideoUrl: string
+  resetPdfUrl: string | null
+  resetButtonText: string
+  resetButtonUrl: string
+  resetImageAlt: string
   bookingEyebrow: string
   bookingHeading: string
   bookingText: string
+  bookingPrimaryButtonText: string
+  bookingPrimaryButtonUrl: string
+  bookingSecondaryButtonText: string
+  bookingSecondaryButtonUrl: string
   contactEyebrow: string
   contactHeading: string
 }
@@ -38,6 +55,11 @@ export interface AboutPage extends ContentPage {
   heading: string
   intro: string
   introFollowup: string
+  portraitImage: {
+    asset: {_ref: string; _type: 'reference'} | null
+    crop?: {top?: number; bottom?: number; left?: number; right?: number} | null
+    hotspot?: {x?: number; y?: number; width?: number; height?: number} | null
+  } | null
   portraitAlt: string
   storyHeading: string
   storyBody: string
@@ -57,6 +79,8 @@ export interface PricingPage extends ContentPage {
   eyebrow: string
   heading: string
   packageNote: string
+  groupTrainingButtonText: string
+  sessionEyebrow: string
   sessionHeading: string
   sessionText: string
   sessionPoints: string[]
@@ -69,10 +93,12 @@ export interface ClassOfferingsPage extends ContentPage {
   heading: string
   subtitle: string
   intro: string
-  scheduleHeading: string
-  scheduleUrl: string
   trialOfferLabel: string
   trialOfferUrl: string
+  scheduleButtonText: string
+  scheduleUrl: string
+  scheduleEyebrow: string
+  scheduleHeading: string
   locationLabel: string
   locationUrl: string
   packsHeading: string
@@ -90,10 +116,13 @@ export interface IntroSessionPage extends ContentPage {
   intakeIntro: string
   intakePoints: {title: string; body: string}[]
   assessmentNote: string
+  nextEyebrow: string
   nextHeading: string
   nextText: string
   nextBookingLabel: string
+  nextBookingUrl: string
   aboutLabel: string
+  aboutUrl: string
 }
 
 export interface CustomRoutinePage extends ContentPage {
@@ -111,7 +140,9 @@ export interface CustomRoutinePage extends ContentPage {
   closingHeading: string
   closingText: string
   primaryCtaLabel: string
+  primaryCtaUrl: string
   secondaryCtaLabel: string
+  secondaryCtaUrl: string
 }
 
 export interface DeskDecompressPage extends ContentPage {
@@ -132,17 +163,6 @@ export interface DeskDecompressPage extends ContentPage {
   priceText: string
   primaryCtaLabel: string
   secondaryCtaLabel: string
-}
-
-export interface FreeResource {
-  eyebrow: string
-  heading: string
-  description: string
-  videoUrl: string
-  pdfUrl?: string
-  ctaLabel: string
-  ctaUrl: string
-  imageAlt: string
 }
 
 export interface ClassOffering {

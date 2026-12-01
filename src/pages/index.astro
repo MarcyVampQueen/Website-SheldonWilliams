@@ -1,14 +1,21 @@
 ---
+import {createImageUrlBuilder} from '@sanity/image-url'
 import SiteLayout from '../layouts/SiteLayout.astro'
 import {fetchRequired, getSiteSettings, paragraphs} from '../lib/content'
-import {FREE_RESOURCE_QUERY, HOME_PAGE_QUERY} from '../lib/queries'
-import type {FreeResource, HomePage} from '../lib/types'
+import {HOME_PAGE_QUERY} from '../lib/queries'
+import type {HomePage} from '../lib/types'
 
-const [page, resource, settings] = await Promise.all([
+const [page, settings] = await Promise.all([
   fetchRequired<HomePage>(HOME_PAGE_QUERY, 'Home Page'),
-  fetchRequired<FreeResource>(FREE_RESOURCE_QUERY, 'Free Reset Resource'),
   getSiteSettings(),
 ])
+const imageBuilder = createImageUrlBuilder({
+  projectId: import.meta.env.PUBLIC_SANITY_PROJECT_ID,
+  dataset: import.meta.env.PUBLIC_SANITY_DATASET || 'production',
+})
+const aboutImageUrl = page.aboutImage?.asset
+  ? imageBuilder.image(page.aboutImage).width(960).url()
+  : '/assets/profile_looking_away.jpeg'
 ---
 
 <SiteLayout
@@ -77,7 +84,7 @@ const [page, resource, settings] = await Promise.all([
           <a class="btn btn--outline" href="/bio.html">Learn More About Sheldon</a>
         </div>
         <div class="about-photo">
-          <img src="/assets/profile_looking_away.jpeg" alt={page.aboutImageAlt}>
+          <img src={aboutImageUrl} alt={page.aboutImage?.alt || 'Portrait of Sheldon'}>
           <p class="image-note">Sheldon Williams</p>
         </div>
       </div>
@@ -86,16 +93,18 @@ const [page, resource, settings] = await Promise.all([
     <section class="section" id="reset">
       <div class="page-wrap">
         <div class="reset-card">
-          <a class="video-placeholder" href={resource.ctaUrl} aria-label="Watch the 15 minute training reset">
-            <img src="/assets/pushup.png" alt={resource.imageAlt}>
-            <span class="video-note">free routine / 5 minutes</span>
+          <a class="video-placeholder" href={page.resetButtonUrl} aria-label="Watch the 15 minute training reset">
+            <img src="/assets/pushup.png" alt={page.resetImageAlt}>
+            <span class="video-note">reset routine / 5 minutes</span>
             <span class="video-play">▶</span>
           </a>
           <div class="reset-copy">
-            <p class="eyebrow">{resource.eyebrow}</p>
-            <h2>{resource.heading}</h2>
-            <p>{resource.description}</p>
-            <a class="btn btn--solid" href={resource.ctaUrl}>{resource.ctaLabel} ↗</a>
+            <p class="eyebrow">{page.resetEyebrow}</p>
+            <h2>{page.resetHeading}</h2>
+            <p>{page.resetDescription}</p>
+            <a class="btn btn--solid" href={page.resetButtonUrl}>{page.resetButtonText} ↗</a>
+            <p>Like how your body feels after that? Take a look our Desk Decompress routine!</p>
+            <a class="btn btn--outline" href="/desk-decompress.html">Decompress</a>
           </div>
         </div>
       </div>
@@ -109,8 +118,8 @@ const [page, resource, settings] = await Promise.all([
           <p>{page.bookingText}</p>
         </div>
         <div class="payment-actions">
-          <a class="btn btn--solid" href={settings.bookingUrl}>{settings.bookingLabel} ↗</a>
-          <a class="btn btn--outline" href="/intro-session.html">Your First Session</a>
+          <a class="btn btn--solid" href={page.bookingPrimaryButtonUrl}>{page.bookingPrimaryButtonText} ↗</a>
+          <a class="btn btn--outline" href={page.bookingSecondaryButtonUrl}>{page.bookingSecondaryButtonText}</a>
         </div>
       </div>
     </section>
@@ -127,7 +136,7 @@ const [page, resource, settings] = await Promise.all([
           </p>
         </div>
         <div class="contact-logo-wrap">
-          <img src={settings.contactLogoPath} alt="TMP logo" class="contact-logo">
+          <img src={settings.contactLogoPath} alt="The Movement Project logo" class="contact-logo">
         </div>
       </div>
     </section>

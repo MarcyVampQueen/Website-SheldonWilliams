@@ -5,8 +5,7 @@ export interface SiteSettings {
   siteName: string
   logoPath: string
   logoAlt: string
-  bookingUrl: string
-  bookingLabel: string
+  cssBookingURL: string
   email: string
   phone: string
   address: string

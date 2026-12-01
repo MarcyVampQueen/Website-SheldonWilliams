@@ -10,6 +10,12 @@ export const aboutPage = defineType({
     defineField({name: 'heading', type: 'string', validation: (rule) => rule.required()}),
     defineField({name: 'intro', type: 'text', rows: 5}),
     defineField({name: 'introFollowup', type: 'text', rows: 4}),
+    defineField({
+      name: 'portraitImage',
+      title: 'Portrait Image',
+      type: 'image',
+      options: {hotspot: true},
+    }),
     defineField({name: 'portraitAlt', type: 'string'}),
     defineField({name: 'storyHeading', type: 'string'}),
     defineField({name: 'storyBody', type: 'text', rows: 10}),
@@ -35,7 +41,7 @@ export const aboutPage = defineType({
     defineField({name: 'closingHeading', type: 'string'}),
     defineField({name: 'closingText', type: 'text', rows: 6}),
     defineField({name: 'signoff', type: 'string'}),
-    defineField({name: 'ctaLabel', type: 'string'}),
-    defineField({name: 'ctaUrl', type: 'string'}),
+    defineField({name: 'ctaLabel', title: 'Button Text', type: 'string'}),
+    defineField({name: 'ctaUrl', title: 'Button URL', type: 'string'}),
   ],
 })

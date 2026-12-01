@@ -44,12 +44,12 @@ const page = await fetchRequired<IntroSessionPage>(INTRO_SESSION_PAGE_QUERY, 'In
     <section class="section">
       <div class="page-wrap">
         <div class="detail-card">
-          <span class="service-index">After the session</span>
+          <span class="service-index">{page.nextEyebrow}</span>
           <h2>{page.nextHeading}</h2>
           <p>{page.nextText}</p>
           <div class="button-row">
-            <a class="btn btn--light" href={page.bookingUrl}>{page.nextBookingLabel} ↗</a>
-            <a class="btn btn--outline" href="/bio.html">{page.aboutLabel}</a>
+            <a class="btn btn--light" href={page.nextBookingUrl}>{page.nextBookingLabel} ↗</a>
+            <a class="btn btn--outline" href={page.aboutUrl}>{page.aboutLabel}</a>
           </div>
         </div>
       </div>

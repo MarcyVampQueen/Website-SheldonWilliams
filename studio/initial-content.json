@@ -5,8 +5,7 @@
     "siteName": "The Movement Project",
     "logoPath": "/assets/small_logo_trees_dark.jpeg",
     "logoAlt": "The Movement Project logo",
-    "bookingUrl": "https://book.squareup.com/appointments/lr6rbxm0ip8942/location/L4V9VE19VERVG/services",
-    "bookingLabel": "Book Now",
+    "cssBookingURL": "https://book.squareup.com/appointments/lr6rbxm0ip8942/location/L4V9VE19VERVG/services",
     "email": "themovementprojectpdx@gmail.com",
     "phone": "(971)245-2144",
     "address": "The Round in Beaverton, OR",
@@ -67,10 +66,21 @@
     "aboutEyebrow": "The coach behind the work",
     "aboutHeading": "Start where you stand.",
     "aboutText": "I've loved movement for as long as I can remember, from childhood sports to my time as an Eagle Scout and serving as a U.S. Navy Hospital Corpsman. But my journey hasn't been a straight line.\n\nIn 2013, I was overweight, struggling with anxiety, and hiding behind food and inactivity. When I finally decided to make a change, I lost 50 pounds, rediscovered my confidence, and fell in love with strength. Later, a severe knee injury sidelined me, forcing me to dive deep into movement science to figure out how to rebuild my body safely.\n\nI know what it feels like to feel stuck, lose confidence, or fear that an old injury will keep you from doing what you love. I also know how transformational it is to pick yourself back up with the right support.",
-    "aboutImageAlt": "Portrait of Sheldon",
+    "resetEyebrow": "No gear. No problem.",
+    "resetHeading": "A quick reset for wherever you are.",
+    "resetDescription": "Give your body five useful minutes. A simple way to get back in motion without needing a perfect plan or a perfect day.",
+    "resetVideoUrl": "https://www.youtube.com/",
+    "resetPdfUrl": null,
+    "resetButtonText": "Get the Reset",
+    "resetButtonUrl": "https://checkout.square.site/merchant/ML7VVN1ZD0T5N/checkout/VTWXVH5QNIHL4BRKV7F6GLRT",
+    "resetImageAlt": "Sheldon doing a pushup links to the free reset routine",
     "bookingEyebrow": "Ready to get started?",
     "bookingHeading": "Pick a date. Make a move.",
     "bookingText": "Book directly against Sheldon's calendar now, and read about what to expect for your first session.",
+    "bookingPrimaryButtonText": "Book Now",
+    "bookingPrimaryButtonUrl": "https://book.squareup.com/appointments/lr6rbxm0ip8942/location/L4V9VE19VERVG/services",
+    "bookingSecondaryButtonText": "Your First Session",
+    "bookingSecondaryButtonUrl": "/intro-session.html",
     "contactEyebrow": "Trailhead office",
     "contactHeading": "Bring your questions."
   },
@@ -137,6 +147,8 @@
     "eyebrow": "Choose your route",
     "heading": "There is a way in.",
     "packageNote": "Sheldon also offers pricing options for partner training. Please reach out to discuss your needs and schedule if you're interested in training with a friend, family member, or small group.",
+    "groupTrainingButtonText": "Sheldon also offers group training, click here to find out more!",
+    "sessionEyebrow": "Session experience",
     "sessionHeading": "What your time with TMP will look like",
     "sessionText": "Each session is built around your current needs, how you're feeling that day, and the goals you're working toward. Whether you're training for better daily movement, strength, recovery, or long-term consistency, the goal is the same: make progress that feels practical, sustainable, and specific to you.",
     "sessionPoints": [
@@ -160,10 +172,12 @@
     "heading": "The Movement Collective",
     "subtitle": "Group coaching capped at 10 people. Two modes of training, one objective: To Move Better.",
     "intro": "At The Movement Project, we believe training doesn't just start and end with hard workouts. To truly maximize your potential, you have to train smart—giving your body what it needs and taking care of it from multiple angles. By pairing Durability with Recovery, we give you a balanced weekly rhythm that builds resilience without burning you out. Join us Monday through Thursday evenings at 6:00 PM at",
-    "scheduleHeading": "Find your next session.",
-    "scheduleUrl": "https://app.squareup.com/appointments/book/classes/lr6rbxm0ip8942/L4V9VE19VERVG/classes",
     "trialOfferLabel": "3 Free Classes",
     "trialOfferUrl": "https://square.link/u/DFrXCxGh",
+    "scheduleButtonText": "Scheduling on Website",
+    "scheduleUrl": "https://app.squareup.com/appointments/book/classes/lr6rbxm0ip8942/L4V9VE19VERVG/classes",
+    "scheduleEyebrow": "Current schedule",
+    "scheduleHeading": "Find your next session.",
     "locationLabel": "The Round",
     "locationUrl": "https://maps.apple/p/F2-yPJ7m3eZXnC",
     "packsHeading": "Keep your momentum.",
@@ -192,10 +206,13 @@
       {"title": "Where You're Going", "body": "highlight your goals and create a roadmap to reach them."}
     ],
     "assessmentNote": "Each assessment is tailored to the client's goals, whether that means improving range of motion, building strength, reducing pain, or preparing for the next season of life.",
+    "nextEyebrow": "After the session",
     "nextHeading": "What happens next",
     "nextText": "Based on what we learn in the intake and MAP, you'll leave with a clear understanding of your starting point, the biggest opportunities for improvement, and the most appropriate next step for you.",
     "nextBookingLabel": "Book Your Intro Session",
-    "aboutLabel": "Learn More About Sheldon"
+    "nextBookingUrl": "https://book.squareup.com/appointments/lr6rbxm0ip8942/location/L4V9VE19VERVG/services",
+    "aboutLabel": "Learn More About Sheldon",
+    "aboutUrl": "/bio.html"
   },
   {
     "_id": "customRoutinePage",
@@ -224,7 +241,9 @@
     "closingHeading": "Ready to build your plan?",
     "closingText": "If this sounds like the right fit, we can help you move from assessment to a tailored routine that supports your goals. Schedule your complimentary strategy session to get started with Sheldon.",
     "primaryCtaLabel": "Book Your Free Session",
-    "secondaryCtaLabel": "Learn More About Sheldon"
+    "primaryCtaUrl": "/#book",
+    "secondaryCtaLabel": "Learn More About Sheldon",
+    "secondaryCtaUrl": "/bio.html"
   },
   {
     "_id": "deskDecompressPage",
@@ -251,17 +270,6 @@
     "priceText": "Price: $29.00, or purchase each routine on its own for $19 each (does not include the reset or audit).",
     "primaryCtaLabel": "Get the Desk Decompress Routine",
     "secondaryCtaLabel": "Learn More About Sheldon"
-  },
-  {
-    "_id": "freeResource",
-    "_type": "freeResource",
-    "eyebrow": "No gear. No problem.",
-    "heading": "A quick reset for wherever you are.",
-    "description": "Give your body five useful minutes. A simple way to get back in motion without needing a perfect plan or a perfect day.",
-    "videoUrl": "https://www.youtube.com/",
-    "ctaLabel": "Get the Reset",
-    "ctaUrl": "https://checkout.square.site/merchant/ML7VVN1ZD0T5N/checkout/VTWXVH5QNIHL4BRKV7F6GLRT",
-    "imageAlt": "Sheldon doing a pushup links to the free reset routine"
   },
   {
     "_type": "classOffering",

@@ -37,14 +37,14 @@ const [page, options] = await Promise.all([
           ))}
         </div>
         {paragraphs(page.packageNote).map((paragraph) => <p><i>{paragraph}</i></p>)}
-        <a class="btn btn--solid" href="/class-offerings.html">Sheldon also offers group training, click here to find out more!</a>
+        <a class="btn btn--solid" href="/class-offerings.html">{page.groupTrainingButtonText}</a>
         <br>
       </div>
     </section>
 
     <section class="section">
       <div class="page-wrap detail-card">
-        <span class="service-index">Session experience</span>
+        <span class="service-index">{page.sessionEyebrow}</span>
         <h2>{page.sessionHeading}</h2>
         <p>{page.sessionText}</p>
         <ul class="detail-checklist">
