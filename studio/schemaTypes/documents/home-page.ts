@@ -10,6 +10,12 @@ export const homePage = defineType({
     defineField({name: 'heroEyebrow', title: 'Title Splash Eyebrow', type: 'string'}),
     defineField({name: 'heroHeading', title: 'Title Splash Heading', type: 'string', validation: (rule) => rule.required()}),
     defineField({name: 'heroText', title: 'Title Splash Text', type: 'text', rows: 6}),
+    defineField({
+      name: 'titleSplashBackgroundImage',
+      title: 'Title Splash Background Image',
+      type: 'image',
+      options: {hotspot: true},
+    }),
     defineField({name: 'heroPrimaryLabel', title: 'Title Splash Primary Button Text', type: 'string'}),
     defineField({name: 'heroSecondaryLabel', title: 'Title Splash Secondary Button Text', type: 'string'}),
     defineField({name: 'servicesEyebrow', type: 'string'}),

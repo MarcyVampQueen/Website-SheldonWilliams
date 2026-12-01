@@ -6,6 +6,11 @@ export interface HomePage extends ContentPage {
   heroEyebrow: string
   heroHeading: string
   heroText: string
+  titleSplashBackgroundImage: {
+    asset: {_ref: string; _type: 'reference'} | null
+    crop?: {top?: number; bottom?: number; left?: number; right?: number} | null
+    hotspot?: {x?: number; y?: number; width?: number; height?: number} | null
+  } | null
   heroPrimaryLabel: string
   heroSecondaryLabel: string
   servicesEyebrow: string

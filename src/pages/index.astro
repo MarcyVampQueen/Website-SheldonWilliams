@@ -16,6 +16,9 @@ const imageBuilder = createImageUrlBuilder({
 const aboutImageUrl = page.aboutImage?.asset
   ? imageBuilder.image(page.aboutImage).width(960).url()
   : '/assets/profile_looking_away.jpeg'
+const titleSplashBackgroundImageUrl = page.titleSplashBackgroundImage?.asset
+  ? imageBuilder.image(page.titleSplashBackgroundImage).width(1600).url()
+  : null
 ---
 
 <SiteLayout
@@ -27,7 +30,10 @@ const aboutImageUrl = page.aboutImage?.asset
   home
 >
   <main id="top">
-    <section class="page-wrap hero">
+    <section
+      class="page-wrap hero"
+      style={titleSplashBackgroundImageUrl ? `--hero-background-image: url("${titleSplashBackgroundImageUrl}")` : undefined}
+    >
       <div class="hero-copy">
         <br>
         <p class="eyebrow">{page.heroEyebrow}</p>

@@ -101,7 +101,10 @@ button { font: inherit; }
   content: '';
   position: absolute;
   inset: 0 0 0 38%;
-  background: url('kettlebell.jpeg') center/cover no-repeat;
+  background-image: var(--hero-background-image, url('kettlebell.jpeg'));
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
   opacity: 0.32;
   filter: saturate(0.7);
 }

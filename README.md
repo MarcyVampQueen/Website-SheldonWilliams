@@ -8,7 +8,7 @@ The public website is being migrated to **Astro + Sanity**, with **Cloudflare Pa
 - Sanity Studio stores page copy, pricing, class offerings, testimonials, contact details, and the free-reset resource.
 - Publishing Sanity content triggers a Cloudflare Pages rebuild through a Sanity webhook. The hook URL is a secret and belongs only in Sanity’s webhook settings.
 - The site has no request-time application server. Do not store subscriber emails, client details, or credentials in Sanity.
-- The AWS Terraform files are retained as legacy infrastructure and are not used by the new deployment workflow. Do not apply or destroy them as part of this migration.
+- Legacy AWS resources, if any remain, are outside this repository and are not managed by the Cloudflare deployment. Removing the old Terraform configuration does not remove those resources; do not alter them until the Cloudflare site and DNS cutover are verified.
 
 ## Local development
 

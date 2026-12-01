@@ -1,6 +1,6 @@
 # Deployment Guide
 
-The migrated site deploys as a static Astro build on Cloudflare Pages. The existing AWS Terraform configuration is retained for reference but is not part of this deployment. Do not run `terraform apply` or `terraform destroy` for this migration.
+The migrated site deploys as a static Astro build on Cloudflare Pages. The legacy AWS Terraform configuration has been removed from this repository; removing it does not remove any existing AWS resources.
 
 ## 1. Prepare Sanity
 
@@ -31,7 +31,7 @@ Set these build environment variables for production and preview builds:
 
 No Sanity token is needed for the public published-content build. Do not add Sanity tokens or the Cloudflare deploy-hook URL to the repository or expose them through `PUBLIC_` variables.
 
-Cloudflare Pages deploys code changes from the connected Git repository. The GitHub Actions workflow in this repository only validates source and Studio builds; it does not deploy to AWS or Cloudflare.
+Cloudflare Pages builds and deploys code changes from the connected Git repository. This repository no longer has a GitHub Actions workflow; before pushing, run `npm run check && npm run build` and `npm --prefix studio run check && npm --prefix studio run build`.
 
 ## 3. Rebuild on content publishing
 
@@ -42,7 +42,7 @@ Cloudflare Pages deploys code changes from the connected Git repository. The Git
 
 ## 4. Domain cutover
 
-Verify control of the existing domain and Cloudflare account before changing DNS. The repository previously contained AWS S3/CloudFront and Route 53 Terraform definitions; leave those resources and state untouched until the Cloudflare site is verified and the domain cutover is approved. DNS changes can interrupt the current production site.
+Verify control of the existing domain and Cloudflare account before changing DNS. Any legacy AWS S3/CloudFront or Route 53 resources and their state are outside this repository; leave them untouched until the Cloudflare site is verified and the domain cutover is approved. DNS changes can interrupt the current production site.
 
 Preserve the existing `.html` URLs and canonical metadata. Check the home page, navigation, contact and booking links, sitemap, robots rules, and the legacy no-index email form on the Cloudflare preview before changing production DNS.
 

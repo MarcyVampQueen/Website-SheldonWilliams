@@ -27,6 +27,7 @@ export const HOME_PAGE_QUERY = defineQuery(`
     heroEyebrow,
     heroHeading,
     heroText,
+    titleSplashBackgroundImage {asset, crop, hotspot},
     heroPrimaryLabel,
     heroSecondaryLabel,
     servicesEyebrow,
