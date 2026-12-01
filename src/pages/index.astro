@@ -1,0 +1,135 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro'
+import {fetchRequired, getSiteSettings, paragraphs} from '../lib/content'
+import {FREE_RESOURCE_QUERY, HOME_PAGE_QUERY} from '../lib/queries'
+import type {FreeResource, HomePage} from '../lib/types'
+
+const [page, resource, settings] = await Promise.all([
+  fetchRequired<HomePage>(HOME_PAGE_QUERY, 'Home Page'),
+  fetchRequired<FreeResource>(FREE_RESOURCE_QUERY, 'Free Reset Resource'),
+  getSiteSettings(),
+])
+---
+
+<SiteLayout
+  title={page.seoTitle}
+  description={page.seoDescription}
+  canonicalPath="/"
+  noIndex={page.noIndex}
+  settings={settings}
+  home
+>
+  <main id="top">
+    <section class="page-wrap hero">
+      <div class="hero-copy">
+        <br>
+        <p class="eyebrow">{page.heroEyebrow}</p>
+        <h1>{page.heroHeading.split('\n').map((line, index) => <>{index > 0 && <br>}{line}</>)}</h1>
+        <p>{page.heroText}</p>
+        <div class="button-row">
+          <a class="btn btn--light" href="#book">{page.heroPrimaryLabel}</a>
+          <a class="btn btn--outline" href="#services">{page.heroSecondaryLabel}</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="services">
+      <div class="page-wrap">
+        <div class="section-heading">
+          <p class="eyebrow">{page.servicesEyebrow}</p>
+          <h2>{page.servicesHeading}</h2>
+          <p>{page.servicesIntroOne}</p>
+          <p>{page.servicesIntroTwo}</p>
+        </div>
+        <div class="service-grid service-grid--three">
+          {page.serviceCards.map((card) => (
+            <article class={`service-card${card.accent ? ' service-card--accent' : ''}`}>
+              <h3>{card.title}</h3>
+              <p>{card.body}</p>
+              <a class="btn btn--outline" href={card.href}>{card.ctaLabel}</a>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="section payment-band" id="pricing">
+      <div class="page-wrap payment-grid">
+        <div>
+          <p class="eyebrow">{page.pricingEyebrow}</p>
+          <h2>{page.pricingHeading}</h2>
+          <p>The <b>{page.pricingSessionName}</b> {page.pricingText}</p>
+          <p>{page.pricingFollowup}</p>
+        </div>
+        <div class="payment-actions">
+          <a class="btn btn--solid" href={page.pricingPrimaryHref}>{page.pricingPrimaryLabel}</a>
+          <a class="btn btn--outline" href={page.pricingSecondaryHref}>{page.pricingSecondaryLabel}</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="page-wrap about-grid">
+        <div class="about-copy">
+          <p class="eyebrow">{page.aboutEyebrow}</p>
+          <h2>{page.aboutHeading}</h2>
+          {paragraphs(page.aboutText).map((paragraph) => <p>{paragraph}</p>)}
+          <a class="btn btn--outline" href="/bio.html">Learn More About Sheldon</a>
+        </div>
+        <div class="about-photo">
+          <img src="/assets/profile_looking_away.jpeg" alt={page.aboutImageAlt}>
+          <p class="image-note">Sheldon Williams</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="reset">
+      <div class="page-wrap">
+        <div class="reset-card">
+          <a class="video-placeholder" href={resource.ctaUrl} aria-label="Watch the 15 minute training reset">
+            <img src="/assets/pushup.png" alt={resource.imageAlt}>
+            <span class="video-note">free routine / 5 minutes</span>
+            <span class="video-play">▶</span>
+          </a>
+          <div class="reset-copy">
+            <p class="eyebrow">{resource.eyebrow}</p>
+            <h2>{resource.heading}</h2>
+            <p>{resource.description}</p>
+            <a class="btn btn--solid" href={resource.ctaUrl}>{resource.ctaLabel} ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section payment-band" id="book">
+      <div class="page-wrap payment-grid">
+        <div>
+          <p class="eyebrow">{page.bookingEyebrow}</p>
+          <h2>{page.bookingHeading}</h2>
+          <p>{page.bookingText}</p>
+        </div>
+        <div class="payment-actions">
+          <a class="btn btn--solid" href={settings.bookingUrl}>{settings.bookingLabel} ↗</a>
+          <a class="btn btn--outline" href="/intro-session.html">Your First Session</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="page-wrap contact-wrap">
+        <div class="section-heading contact-copy">
+          <p class="eyebrow">{page.contactEyebrow}</p>
+          <h2>{page.contactHeading}</h2>
+          <p>{settings.email}</p>
+          <p>
+            {settings.phone} · Located at
+            {' '}<a href={settings.mapUrl} target="_blank" rel="noopener noreferrer">{settings.address}</a>
+          </p>
+        </div>
+        <div class="contact-logo-wrap">
+          <img src={settings.contactLogoPath} alt="The Movement Project logo" class="contact-logo">
+        </div>
+      </div>
+    </section>
+  </main>
+</SiteLayout>

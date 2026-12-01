@@ -1,0 +1,44 @@
+---
+import SiteHeader from '../components/SiteHeader.astro'
+import SiteFooter from '../components/SiteFooter.astro'
+import {getSiteSettings, siteUrl, type PageSeo, type SiteSettings} from '../lib/content'
+
+interface Props extends Partial<PageSeo> {
+  title: string
+  description: string
+  canonicalPath: string
+  home?: boolean
+  settings?: SiteSettings
+}
+
+const {title, description, canonicalPath, noIndex = false, home = false} = Astro.props
+const settings = Astro.props.settings ?? await getSiteSettings()
+const canonical = siteUrl(canonicalPath)
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content={description}>
+    {noIndex && <meta name="robots" content="noindex, follow">}
+    <link rel="canonical" href={canonical}>
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content={settings.siteName}>
+    <meta property="og:title" content={title}>
+    <meta property="og:description" content={description}>
+    <meta property="og:url" content={canonical}>
+    <meta property="og:image" content={siteUrl('/assets/full_logo_round_dark.jpeg')}>
+    <meta name="twitter:card" content="summary">
+    <title>{title}</title>
+    <link rel="icon" type="image/png" href="/favicon.png">
+    <link rel="stylesheet" href="/assets/site.css">
+  </head>
+  <body class="site-shell trail trail-typewriter">
+    <SiteHeader settings={settings} home={home} />
+    <slot />
+    <SiteFooter settings={settings} />
+    <script src="/assets/site.js" is:inline></script>
+  </body>
+</html>

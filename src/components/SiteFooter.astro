@@ -1,0 +1,19 @@
+---
+import type {SiteSettings} from '../lib/content'
+
+interface Props {
+  settings: SiteSettings
+}
+
+const {settings} = Astro.props
+---
+
+<footer class="site-footer">
+  <p>{settings.footerCopyright}</p>
+  <p>
+    <a href="/testimonials.html">Testimonials</a> ·
+    <a href="/#contact">Contact</a> ·
+    <a href="/#pricing">Pricing</a> ·
+    <a href={settings.bookingUrl}>Book</a>
+  </p>
+</footer>

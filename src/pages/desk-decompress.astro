@@ -1,0 +1,60 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro'
+import {fetchRequired} from '../lib/content'
+import {DESK_DECOMPRESS_PAGE_QUERY} from '../lib/queries'
+import type {DeskDecompressPage} from '../lib/types'
+
+const page = await fetchRequired<DeskDecompressPage>(DESK_DECOMPRESS_PAGE_QUERY, 'Desk Decompress Page')
+---
+
+<SiteLayout
+  title={page.seoTitle}
+  description={page.seoDescription}
+  canonicalPath="/desk-decompress.html"
+  noIndex={page.noIndex}
+>
+  <main id="top">
+    <section class="section detail-page detail-hero">
+      <div class="page-wrap">
+        <p class="eyebrow">{page.eyebrow}</p>
+        <h1>{page.heading}</h1>
+        <p class="detail-intro">{page.intro}</p>
+      </div>
+    </section>
+
+    <section class="section" id="reset">
+      <div class="page-wrap">
+        <div class="reset-card">
+          <a class="video-placeholder" href={page.videoUrl} aria-label="Watch the 15 minute training reset">
+            <img src="/assets/pushup.png" alt={page.videoAlt}>
+            <span class="video-note">{page.videoNote}</span>
+            <span class="video-play">▶</span>
+          </a>
+          <div class="reset-copy">
+            <p class="eyebrow">{page.sectionEyebrow}</p>
+            <h2>{page.sectionHeading}</h2>
+            <p>{page.sectionText}</p>
+            <a class="btn btn--outline" href={page.videoUrl}>{page.watchLabel} ↗</a>
+            <p></p>
+            <a class="btn btn--solid" href={page.videoUrl}>{page.purchaseLabel} ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="page-wrap">
+        <div class="detail-card">
+          <span class="service-index">{page.closingLabel}</span>
+          <h2>{page.closingHeading}</h2>
+          <p>{page.closingText}</p>
+          <p>{page.priceText}</p>
+          <div class="button-row">
+            <a class="btn btn--light" href="/desk-decompress.html">{page.primaryCtaLabel}</a>
+            <a class="btn btn--outline" href="/bio.html">{page.secondaryCtaLabel}</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</SiteLayout>

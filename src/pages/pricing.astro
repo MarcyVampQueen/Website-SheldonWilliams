@@ -1,0 +1,58 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro'
+import {fetchRequired, paragraphs} from '../lib/content'
+import {PERSONAL_PRICING_OPTIONS_QUERY, PRICING_PAGE_QUERY} from '../lib/queries'
+import type {PricingOption, PricingPage} from '../lib/types'
+
+const [page, options] = await Promise.all([
+  fetchRequired<PricingPage>(PRICING_PAGE_QUERY, 'Pricing Page'),
+  fetchRequired<PricingOption[]>(PERSONAL_PRICING_OPTIONS_QUERY, 'Personal Training Pricing Options'),
+])
+---
+
+<SiteLayout
+  title={page.seoTitle}
+  description={page.seoDescription}
+  canonicalPath="/pricing.html"
+  noIndex={page.noIndex}
+>
+  <main id="top">
+    <section id="pricing">
+      <div class="page-wrap">
+        <br>
+        <div class="section-heading">
+          <p class="eyebrow">{page.eyebrow}</p>
+          <h2>{page.heading}</h2>
+        </div>
+        <div class="price-grid">
+          {options.map((option) => (
+            <article class={`price-card${option.featured ? ' price-card--featured' : ''}`}>
+              {option.promoLabel ? <span class="promo">{option.promoLabel}</span> : <span class="service-index">{option.displayLabel}</span>}
+              <h3>{option.title}</h3>
+              <strong class="price">{option.price}</strong>
+              {option.priceNote && <strong><small>{option.priceNote}</small></strong>}
+              <p>{option.description}</p>
+              {option.bestFor && <p><b>Best For:</b> {option.bestFor}</p>}
+            </article>
+          ))}
+        </div>
+        {paragraphs(page.packageNote).map((paragraph) => <p><i>{paragraph}</i></p>)}
+        <a class="btn btn--solid" href="/class-offerings.html">Sheldon also offers group training, click here to find out more!</a>
+        <br>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="page-wrap detail-card">
+        <span class="service-index">Session experience</span>
+        <h2>{page.sessionHeading}</h2>
+        <p>{page.sessionText}</p>
+        <ul class="detail-checklist">
+          {page.sessionPoints.map((point) => <li>{point}</li>)}
+        </ul>
+        <br>
+        <a class="btn btn--outline" href={page.bookingUrl}>{page.bookingLabel} ↗</a>
+      </div>
+    </section>
+  </main>
+</SiteLayout>

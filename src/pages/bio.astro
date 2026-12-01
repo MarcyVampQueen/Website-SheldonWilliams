@@ -1,0 +1,83 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro'
+import {fetchRequired, paragraphs} from '../lib/content'
+import {ABOUT_PAGE_QUERY} from '../lib/queries'
+import type {AboutPage} from '../lib/types'
+
+const page = await fetchRequired<AboutPage>(ABOUT_PAGE_QUERY, 'About Sheldon')
+---
+
+<SiteLayout
+  title={page.seoTitle}
+  description={page.seoDescription}
+  canonicalPath="/bio.html"
+  noIndex={page.noIndex}
+>
+  <main id="top">
+    <section class="bio-section bio-opening">
+      <div class="page-wrap">
+        <div>
+          <p class="eyebrow">{page.eyebrow}</p>
+          <h1>{page.heading}</h1>
+          <p>{page.intro}</p>
+          <figure class="bio-portrait">
+            <img src="/assets/profile_looking_straight.jpeg" alt={page.portraitAlt}>
+            <figcaption>Sheldon Williams</figcaption>
+          </figure>
+          <p>{page.introFollowup}</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="bio-section bio-story">
+      <div class="page-wrap">
+        <div>
+          <h2>{page.storyHeading}</h2>
+          {paragraphs(page.storyBody).map((paragraph) => <p>{paragraph}</p>)}
+        </div>
+      </div>
+    </section>
+
+    <section class="bio-section">
+      <div class="page-wrap">
+        <div class="bio-section-heading">
+          <h2>{page.credentialsHeading}</h2>
+          {paragraphs(page.credentialsIntro).map((paragraph) => <p>{paragraph}</p>)}
+        </div>
+        <div>
+          {page.experienceAreas.map((area) => (
+            <article>
+              <h3>{area.title}</h3>
+              <p>{area.body}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="bio-section">
+      <div class="page-wrap">
+        <div class="bio-section-heading">
+          <h2>{page.philosophyHeading}</h2>
+        </div>
+        <div>
+          {page.principles.map((principle) => (
+            <article>
+              <h3>{principle.title}</h3>
+              <p>{principle.body}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="bio-section bio-cta">
+      <div class="page-wrap">
+        <h2>{page.closingHeading}</h2>
+        <p>{page.closingText}</p>
+        <p class="bio-signoff">{page.signoff}</p>
+        <a class="btn btn--solid" href={page.ctaUrl}>{page.ctaLabel}</a>
+      </div>
+    </section>
+  </main>
+</SiteLayout>

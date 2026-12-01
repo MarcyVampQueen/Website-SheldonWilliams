@@ -1,0 +1,80 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro'
+import {fetchRequired, paragraphs} from '../lib/content'
+import {CLASS_OFFERINGS_PAGE_QUERY, CLASS_OFFERINGS_QUERY, GROUP_PRICING_OPTIONS_QUERY} from '../lib/queries'
+import type {ClassOffering, ClassOfferingsPage, PricingOption} from '../lib/types'
+
+const [page, classes, packs] = await Promise.all([
+  fetchRequired<ClassOfferingsPage>(CLASS_OFFERINGS_PAGE_QUERY, 'Class Offerings Page'),
+  fetchRequired<ClassOffering[]>(CLASS_OFFERINGS_QUERY, 'Class Offerings'),
+  fetchRequired<PricingOption[]>(GROUP_PRICING_OPTIONS_QUERY, 'Group Class Pricing Options'),
+])
+---
+
+<SiteLayout
+  title={page.seoTitle}
+  description={page.seoDescription}
+  canonicalPath="/class-offerings.html"
+  noIndex={page.noIndex}
+>
+  <main id="top">
+    <section class="section detail-page detail-hero">
+      <div class="page-wrap">
+        <p class="eyebrow">{page.eyebrow}</p>
+        <h1>{page.heading}</h1>
+        <h3>{page.subtitle}</h3>
+        <p class="detail-intro">
+          {page.intro} <a href={page.locationUrl} target="_blank" rel="noopener noreferrer">{page.locationLabel}</a> in downtown Beaverton.
+        </p>
+        <div class="button-row">
+          <a class="btn btn--light" href={page.scheduleUrl}>Scheduling on Website ↗</a>
+          <a class="btn btn--outline" href={page.trialOfferUrl}>{page.trialOfferLabel} ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="page-wrap">
+        <div class="section-heading">
+          <p class="eyebrow">Current schedule</p>
+          <h2>{page.scheduleHeading}</h2>
+        </div>
+        <div class="detail-grid">
+          {classes.map((classOffering) => (
+            <article class={`detail-card${classOffering.featured ? ' detail-card--feature' : ''}`}>
+              <span class="service-index">{classOffering.schedule}</span>
+              <h2>{classOffering.title}</h2>
+              <p><b>{classOffering.subtitle}</b></p>
+              {paragraphs(classOffering.description).map((paragraph) => <p>{paragraph}</p>)}
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="page-wrap">
+        <div class="section-heading">
+          <p class="eyebrow">Class packs and passes</p>
+          <h2>{page.packsHeading}</h2>
+        </div>
+        <div class="price-grid class-pack-grid">
+          {packs.map((pack) => (
+            <article class={`price-card${pack.featured ? ' price-card--featured' : ''}`}>
+              {pack.promoLabel ? <span class="promo">{pack.promoLabel}</span> : <span class="service-index">{pack.displayLabel}</span>}
+              <h3>{pack.title}</h3>
+              <strong class="price">{pack.price}</strong>
+              {pack.priceNote && <strong><small>{pack.priceNote}</small></strong>}
+              <p>{pack.description}</p>
+              <a class={`btn ${pack.featured ? 'btn--solid' : 'btn--outline'}`} href={pack.ctaUrl}>{pack.ctaLabel} ↗</a>
+            </article>
+          ))}
+        </div>
+        <p>
+          After signing up or purchasing a class pack, please
+          {' '}<a href="mailto:themovementprojectpdx@gmail.com">email Sheldon</a> so he knows you're joining The Movement Collective.
+        </p>
+      </div>
+    </section>
+  </main>
+</SiteLayout>

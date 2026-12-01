@@ -1,0 +1,41 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro'
+import {fetchRequired} from '../lib/content'
+import {TESTIMONIALS_QUERY} from '../lib/queries'
+import type {Testimonial} from '../lib/types'
+
+const testimonials = await fetchRequired<Testimonial[]>(TESTIMONIALS_QUERY, 'Testimonials')
+const title = 'Testimonials | The Movement Project'
+const description = 'Client testimonials for The Movement Project.'
+---
+
+<SiteLayout
+  title={title}
+  description={description}
+  canonicalPath="/testimonials.html"
+  noIndex
+>
+  <main id="top">
+    <section class="section detail-page detail-hero">
+      <div class="page-wrap">
+        <p class="eyebrow">Testimonials</p>
+        <h1>What clients are saying</h1>
+        <p class="detail-intro">Read about the experiences and progress clients have made with Sheldon.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="page-wrap testimonial-grid testimonial-grid--single">
+        {testimonials.map((testimonial) => (
+          <article class="testimonial-card">
+            <p class="quote-mark">“</p>
+            <p>{testimonial.quote}</p>
+            <div class="testimonial-meta">
+              <strong>{testimonial.author}</strong>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+  </main>
+</SiteLayout>

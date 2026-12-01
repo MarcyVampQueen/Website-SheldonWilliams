@@ -1,0 +1,27 @@
+---
+import type {SiteSettings} from '../lib/content'
+
+interface Props {
+  settings: SiteSettings
+  home?: boolean
+}
+
+const {settings, home = false} = Astro.props
+---
+
+<nav class="site-nav">
+  <a class="brand" href={home ? '#top' : '/'} aria-label={`${settings.siteName} home`}>
+    <img src={settings.logoPath} alt={settings.logoAlt} class="brand-logo">
+    {settings.siteName}
+  </a>
+  <button class="nav-toggle" data-menu-toggle aria-controls="trail-menu" aria-expanded="false" aria-label="Open navigation">
+    <span></span><span></span><span></span>
+  </button>
+  <div class="nav-links" id="trail-menu">
+    <a href="/bio.html">About Sheldon</a>
+    <a href="/#reset">Free Reset</a>
+    <a href="/class-offerings.html">TMC Classes</a>
+    <a href="/#pricing">Pricing</a>
+    <a class="nav-cta" href={settings.bookingUrl}>{settings.bookingLabel} ↗</a>
+  </div>
+</nav>

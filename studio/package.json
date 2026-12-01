@@ -1,0 +1,23 @@
+{
+  "name": "the-movement-project-studio",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "sanity dev",
+    "build": "sanity build",
+    "check": "tsc --noEmit",
+    "deploy": "sanity deploy",
+    "schemas:deploy": "sanity schema deploy",
+    "seed": "node --env-file=.env.local scripts/seed-content.mjs"
+  },
+  "dependencies": {
+    "@sanity/client": "^8.17.0",
+    "@sanity/vision": "^4.17.0",
+    "sanity": "^4.17.0",
+    "styled-components": "^6.7.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.30",
+    "typescript": "^5.8.3"
+  }
+}

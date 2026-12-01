@@ -1,0 +1,381 @@
+[
+  {
+    "_id": "siteSettings",
+    "_type": "siteSettings",
+    "siteName": "The Movement Project",
+    "logoPath": "/assets/small_logo_trees_dark.jpeg",
+    "logoAlt": "The Movement Project logo",
+    "bookingUrl": "https://book.squareup.com/appointments/lr6rbxm0ip8942/location/L4V9VE19VERVG/services",
+    "bookingLabel": "Book Now",
+    "email": "themovementprojectpdx@gmail.com",
+    "phone": "(971)245-2144",
+    "address": "The Round in Beaverton, OR",
+    "mapUrl": "https://maps.apple/p/F2-yPJ7m3eZXnC",
+    "footerCopyright": "© 2026 The Movement Project",
+    "contactLogoPath": "/assets/full_logo_round_dark.jpeg",
+    "socialLinks": []
+  },
+  {
+    "_id": "homePage",
+    "_type": "homePage",
+    "seo": {
+      "title": "The Movement Project | Personal Training in Portland",
+      "description": "Personal training, strength, and mobility coaching in the Portland area. Build practical strength and move with more confidence at The Movement Project.",
+      "noIndex": false
+    },
+    "heroEyebrow": "Train like a human.",
+    "heroHeading": "The Movement Project System:\nBuilt for the Everyday Athlete",
+    "heroText": "At The Movement Project (TMP), our philosophy is simple: Move better, then move more. You can't expect your body to perform at its best without first training it to handle the real-world demands of life. Whether you're a parent wanting to keep up with your kids, a gardener building a dream backyard without debilitating back pain, a corporate professional tired of the daily aches that come from sitting at a desk, you deserve a body that works for you, not against you.",
+    "heroPrimaryLabel": "Book a Free Session",
+    "heroSecondaryLabel": "See the Approach",
+    "servicesEyebrow": "The Movement Project / Services",
+    "servicesHeading": "Train for your terrain.",
+    "servicesIntroOne": "We may not all play under stadium lights, but being human makes us athletes in our own right. Life places heavy physical and mental demands on us every day, which is why TMP uses a progressive approach to establish structural symmetry, improve usable range of motion, and build lasting strength. We'll identify your unique vulnerabilities, teach you how your body was naturally designed to move, and build a custom program tailored to your goals.",
+    "servicesIntroTwo": "We don't offer generic, cookie-cutter workouts. We build the physical capacity and life-sustaining habits you need to stay resilient, injury-free, and pain-free—because ultimately, the best ability is availability. Whether you used to be an athlete or have never stepped foot in a gym, our goal is to help you feel good, maximize your physical potential, and thrive in everything you love to do.",
+    "serviceCards": [
+      {
+        "title": "The Movement Collective",
+        "body": "Join us for small-group Durability and Recovery classes that build strength, movement, and range of motion alongside a supportive crew.",
+        "ctaLabel": "Explore Classes",
+        "href": "/class-offerings.html",
+        "accent": false
+      },
+      {
+        "title": "Personal Training",
+        "body": "One-on-one coaching built around your goals, schedule, and how you want to feel. Sessions blend strength, mobility, and practical movement so you can move better and perform with more confidence.",
+        "ctaLabel": "Free Session",
+        "href": "#pricing",
+        "accent": true
+      },
+      {
+        "title": "Program Design",
+        "body": "Personalized training plans designed around your needs, history, and goals. Includes accountability check-ins, clear structure, and support to help you stay consistent and make measurable progress.",
+        "ctaLabel": "Learn More",
+        "href": "/custom-routine.html",
+        "accent": false
+      }
+    ],
+    "pricingEyebrow": "There is a way in.",
+    "pricingHeading": "Choose your route.",
+    "pricingSessionName": "Complimentary Strategy Session",
+    "pricingText": "is a 55 minute session to get you started with confidence and identify the best next step.",
+    "pricingFollowup": "Book now directly against Sheldon's calendar for convenience, or learn more about the training packages he offers.",
+    "pricingPrimaryLabel": "Book Now",
+    "pricingPrimaryHref": "/intro-session.html",
+    "pricingSecondaryLabel": "Learn More About Pricing",
+    "pricingSecondaryHref": "/pricing.html",
+    "aboutEyebrow": "The coach behind the work",
+    "aboutHeading": "Start where you stand.",
+    "aboutText": "I've loved movement for as long as I can remember, from childhood sports to my time as an Eagle Scout and serving as a U.S. Navy Hospital Corpsman. But my journey hasn't been a straight line.\n\nIn 2013, I was overweight, struggling with anxiety, and hiding behind food and inactivity. When I finally decided to make a change, I lost 50 pounds, rediscovered my confidence, and fell in love with strength. Later, a severe knee injury sidelined me, forcing me to dive deep into movement science to figure out how to rebuild my body safely.\n\nI know what it feels like to feel stuck, lose confidence, or fear that an old injury will keep you from doing what you love. I also know how transformational it is to pick yourself back up with the right support.",
+    "aboutImageAlt": "Portrait of Sheldon",
+    "bookingEyebrow": "Ready to get started?",
+    "bookingHeading": "Pick a date. Make a move.",
+    "bookingText": "Book directly against Sheldon's calendar now, and read about what to expect for your first session.",
+    "contactEyebrow": "Trailhead office",
+    "contactHeading": "Bring your questions."
+  },
+  {
+    "_id": "aboutPage",
+    "_type": "aboutPage",
+    "seo": {
+      "title": "Meet Sheldon | The Movement Project",
+      "description": "Meet Sheldon Williams and learn about the experience and movement-focused coaching philosophy behind The Movement Project.",
+      "noIndex": false
+    },
+    "eyebrow": "The Movement Project / Meet Sheldon",
+    "heading": "Being human is an athletic endeavor.",
+    "intro": "Whether you're training for a mountain trek, trying to undo hours spent at a desk, or simply wanting to play with your kids without joint pain, you deserve to feel strong, capable, and pain-free in your own body.",
+    "introFollowup": "Movement shouldn't feel scary, restrictive, or out of reach. When you lose the freedom to move effortlessly, you lose a piece of how you live. That's why The Movement Project exists: to help you move better, build confidence, and live life on your terms.",
+    "portraitAlt": "Sheldon Williams, founder of The Movement Project",
+    "storyHeading": "I've been where you are.",
+    "storyBody": "I've loved movement for as long as I can remember, from childhood sports to my time as an Eagle Scout and serving as a U.S. Navy Hospital Corpsman. But my journey hasn't been a straight line.\n\nIn 2013, I was overweight, struggling with anxiety, and hiding behind food and inactivity. When I finally decided to make a change, I lost 50 pounds, rediscovered my confidence, and fell in love with strength. Later, a severe knee injury sidelined me, forcing me to dive deep into movement science to figure out how to rebuild my body safely.\n\nI know what it feels like to feel stuck, lose confidence, or fear that an old injury will keep you from doing what you love. I also know how transformational it is to pick yourself back up with the right support.",
+    "credentialsHeading": "Coaching built on real experience & science.",
+    "credentialsIntro": "With a B.A. in Exercise Science, a Certified Strength and Conditioning Specialist (CSCS) certification, and over 8,000+ coaching hours, I've helped hundreds of people rebuild their relationship with movement at every level of human movement.\n\nMy background in healthcare and functional restoration has allowed me to work across a wide range of movement needs:",
+    "experienceAreas": [
+      {
+        "title": "Adaptive & Functional Restoration",
+        "body": "Extensive hands-on experience designing adaptive exercise programs for clients navigating neurological conditions, post-rehab transitions, and chronic joint restrictions. Coaching and helping you build physical capacity, confidence, and the freedom of strong movement."
+      },
+      {
+        "title": "Group & High-Energy Coaching",
+        "body": "Years of leading small groups and large classes, creating dynamic, motivating environments that inspire people to push safely beyond what they thought possible."
+      },
+      {
+        "title": "Personalized Strength & Range of Motion",
+        "body": "Root-cause movement programming designed to improve mobility, build real-world strength, and optimize joint health so your results in the gym carry over into daily life."
+      }
+    ],
+    "philosophyHeading": "My coaching philosophy is simple.",
+    "principles": [
+      {
+        "title": "Lead by example",
+        "body": "I will never ask you to do something I wouldn't do myself or don't truly believe you are capable of achieving."
+      },
+      {
+        "title": "Personalized, root-cause care",
+        "body": "We don't just exercise; we optimize how your body moves so your results carry over into daily life."
+      },
+      {
+        "title": "Unshakable belief",
+        "body": "My goal is to equip you with the tools, strength, and confidence to realize you are far stronger than you think."
+      }
+    ],
+    "closingHeading": "Ready to reclaim your movement?",
+    "closingText": "You don't have to navigate your fitness journey alone. Whether you're looking for a competitive edge, preparing for your next adventure, or simply want to get out of bed without pain and share life with the people that you love, I'll be there every step of the way to ensure you have all the tools to succeed.",
+    "signoff": "Welcome to The Movement Project",
+    "ctaLabel": "Book Your Complimentary Strategy Session",
+    "ctaUrl": "/intro-session.html"
+  },
+  {
+    "_id": "pricingPage",
+    "_type": "pricingPage",
+    "seo": {
+      "title": "Personal Training Pricing | The Movement Project",
+      "description": "Explore personal training session packs and custom program design from The Movement Project in the Portland area.",
+      "noIndex": false
+    },
+    "eyebrow": "Choose your route",
+    "heading": "There is a way in.",
+    "packageNote": "Sheldon also offers pricing options for partner training. Please reach out to discuss your needs and schedule if you're interested in training with a friend, family member, or small group.",
+    "sessionHeading": "What your time with TMP will look like",
+    "sessionText": "Each session is built around your current needs, how you're feeling that day, and the goals you're working toward. Whether you're training for better daily movement, strength, recovery, or long-term consistency, the goal is the same: make progress that feels practical, sustainable, and specific to you.",
+    "sessionPoints": [
+      "Personalized coaching based on your goals and current capacity.",
+      "Attention to movement quality, strength, and recovery.",
+      "Clear next steps between sessions so momentum continues.",
+      "Support that is structured, realistic, and built around your life."
+    ],
+    "bookingLabel": "Book Your Complimentary Strategy Session",
+    "bookingUrl": "https://book.squareup.com/appointments/lr6rbxm0ip8942/location/L4V9VE19VERVG/services"
+  },
+  {
+    "_id": "classOfferingsPage",
+    "_type": "classOfferingsPage",
+    "seo": {
+      "title": "Class Offerings | The Movement Project",
+      "description": "Join The Movement Collective for small-group strength, movement, and recovery classes in the Portland area.",
+      "noIndex": false
+    },
+    "eyebrow": "Class Offerings",
+    "heading": "The Movement Collective",
+    "subtitle": "Group coaching capped at 10 people. Two modes of training, one objective: To Move Better.",
+    "intro": "At The Movement Project, we believe training doesn't just start and end with hard workouts. To truly maximize your potential, you have to train smart—giving your body what it needs and taking care of it from multiple angles. By pairing Durability with Recovery, we give you a balanced weekly rhythm that builds resilience without burning you out. Join us Monday through Thursday evenings at 6:00 PM at",
+    "scheduleHeading": "Find your next session.",
+    "scheduleUrl": "https://app.squareup.com/appointments/book/classes/lr6rbxm0ip8942/L4V9VE19VERVG/classes",
+    "trialOfferLabel": "3 Free Classes",
+    "trialOfferUrl": "https://square.link/u/DFrXCxGh",
+    "locationLabel": "The Round",
+    "locationUrl": "https://maps.apple/p/F2-yPJ7m3eZXnC",
+    "packsHeading": "Keep your momentum.",
+    "packNote": "After signing up or purchasing a class pack, please email Sheldon so he knows you're joining The Movement Collective."
+  },
+  {
+    "_id": "introSessionPage",
+    "_type": "introSessionPage",
+    "seo": {
+      "title": "Intro Session | The Movement Project",
+      "description": "What to expect from a complimentary intro session with The Movement Project.",
+      "noIndex": false
+    },
+    "eyebrow": "Complimentary Strategy Session",
+    "heading": "What to expect at your first session",
+    "sessionName": "Complimentary Strategy Session",
+    "intro": "is a 55 minute session designed to help you feel welcome, understood, and clear on the best next step. We'll take time to learn about your current movement, the demands of your everyday life, and the goals you want to move toward.",
+    "bookingLabel": "Book With Sheldon Now",
+    "bookingUrl": "https://book.squareup.com/appointments/lr6rbxm0ip8942/location/L4V9VE19VERVG/services",
+    "intakeHeading": "Intake & Interview",
+    "intakeIntro": "This is where we start with the human side of training. We'll talk through the things that matter most to you, including how you move, what you've been dealing with, and what success looks like for you.",
+    "intakePoints": [
+      {"title": "Where You've Been", "body": "discuss injury, training, and movement history."},
+      {"title": "How You Live", "body": "your current activity, routines, work, hobbies, and physical demands."},
+      {"title": "What You Need", "body": "the movements and physical demands that you want to improve, whether it's training, work, recreation or everyday life."},
+      {"title": "Where You're Going", "body": "highlight your goals and create a roadmap to reach them."}
+    ],
+    "assessmentNote": "Each assessment is tailored to the client's goals, whether that means improving range of motion, building strength, reducing pain, or preparing for the next season of life.",
+    "nextHeading": "What happens next",
+    "nextText": "Based on what we learn in the intake and MAP, you'll leave with a clear understanding of your starting point, the biggest opportunities for improvement, and the most appropriate next step for you.",
+    "nextBookingLabel": "Book Your Intro Session",
+    "aboutLabel": "Learn More About Sheldon"
+  },
+  {
+    "_id": "customRoutinePage",
+    "_type": "customRoutinePage",
+    "seo": {
+      "title": "Custom Strength & Mobility Program | The Movement Project",
+      "description": "A personalized 4–6 week training plan built around your goals, movement history, and daily life.",
+      "noIndex": false
+    },
+    "eyebrow": "Custom Routine",
+    "heading": "What's included in your custom program",
+    "intro": "For those who need a structured plan for 4-6 weeks, the Custom Routine is built around your current capacity, your movement history, and the goals you want to reach. It gives you a clear path to progress without needing to guess what to do next.",
+    "includesLabel": "Program includes",
+    "includesHeading": "Everything you need to get started",
+    "includes": [
+      "Assessment",
+      "Custom REINFORCE Routine (Strength/Endurance)",
+      "Easy to follow training schedule",
+      "Accountability follow ups"
+    ],
+    "fitLabel": "Built for",
+    "fitHeading": "Progress that fits real life",
+    "fitBody": "This option is ideal for people who want more structure, more clarity, and an individualized plan that can be followed consistently. It's especially helpful if you want a program that supports your goals while still honoring your schedule, energy, and recovery needs.",
+    "fitBodySecond": "Every routine is shaped around your unique starting point and evolves as you improve, so the plan stays useful and relevant throughout the process.",
+    "closingLabel": "Next step",
+    "closingHeading": "Ready to build your plan?",
+    "closingText": "If this sounds like the right fit, we can help you move from assessment to a tailored routine that supports your goals. Schedule your complimentary strategy session to get started with Sheldon.",
+    "primaryCtaLabel": "Book Your Free Session",
+    "secondaryCtaLabel": "Learn More About Sheldon"
+  },
+  {
+    "_id": "deskDecompressPage",
+    "_type": "deskDecompressPage",
+    "seo": {
+      "title": "Custom Routine | The Movement Project",
+      "description": "Learn more about The Movement Project custom routine program.",
+      "noIndex": true
+    },
+    "eyebrow": "Desk Decompress Routine",
+    "heading": "Give your body a break from sitting.",
+    "intro": "Blurb here about the upper and lower body routines and what the bonus content is. This is a placeholder for now, but will be replaced with the final copy.",
+    "videoNote": "Learn more about Desk Decompress",
+    "videoAlt": "Sheldon doing a pushup links to the Desk Decompress video",
+    "videoUrl": "https://www.youtube.com/",
+    "sectionEyebrow": "Assess your desk",
+    "sectionHeading": "Sitting for 8 Hours?",
+    "sectionText": "Watch the video for a quick overview of the Desk Decompress routine - what it's designed to fix, what's included, and how to use it.",
+    "watchLabel": "Watch the Video",
+    "purchaseLabel": "Buy the Routine",
+    "closingLabel": "Next step",
+    "closingHeading": "Ready to feel better at your desk?",
+    "closingText": "The Desk Decompress includes 2 routines for you to use after work, a midday standing reset, as well as a desk audit checklist to help you assess your workspace.",
+    "priceText": "Price: $29.00, or purchase each routine on its own for $19 each (does not include the reset or audit).",
+    "primaryCtaLabel": "Get the Desk Decompress Routine",
+    "secondaryCtaLabel": "Learn More About Sheldon"
+  },
+  {
+    "_id": "freeResource",
+    "_type": "freeResource",
+    "eyebrow": "No gear. No problem.",
+    "heading": "A quick reset for wherever you are.",
+    "description": "Give your body five useful minutes. A simple way to get back in motion without needing a perfect plan or a perfect day.",
+    "videoUrl": "https://www.youtube.com/",
+    "ctaLabel": "Get the Reset",
+    "ctaUrl": "https://checkout.square.site/merchant/ML7VVN1ZD0T5N/checkout/VTWXVH5QNIHL4BRKV7F6GLRT",
+    "imageAlt": "Sheldon doing a pushup links to the free reset routine"
+  },
+  {
+    "_type": "classOffering",
+    "slug": "durability",
+    "title": "Durability",
+    "schedule": "Monday & Wednesday · 6 PM",
+    "subtitle": "Strength and Movement",
+    "description": "This class is built on the idea that fitness isn’t just about how much weight you can lift or how fast you are—it’s about your ability to move well, move more, and maximize your ability to live life. Using principles that expand your usable range of motion and build strength throughout every angle of those ranges, you’ll become more resilient alongside a crew of like-minded people in an environment that challenges and supports you.",
+    "featured": true,
+    "sortOrder": 10
+  },
+  {
+    "_type": "classOffering",
+    "slug": "recovery",
+    "title": "Recovery",
+    "schedule": "Tuesday & Thursday · 6 PM",
+    "subtitle": "Range and Reinforcement",
+    "description": "Built as the ideal complement to Durability, this class is designed to give back what daily life and hard training take out. You’ll actively wake up underused muscles, articulate your joints to build a stronger mind-body connection, and expand your usable range of motion. You’ll walk out feeling noticeably lighter, looser, and confident that you made a positive change in how your body moves.\n\nDurability builds your capacity to handle whatever life throws at you; Recovery ensures your body stays open, connected, and ready for the next challenge. Together, they keep you moving better week after week.",
+    "featured": false,
+    "sortOrder": 20
+  },
+  {
+    "_type": "pricingOption",
+    "slug": "intro-3-session-pack",
+    "category": "personalTraining",
+    "title": "Intro 3 Session Pack",
+    "displayLabel": "New Clients",
+    "price": "$270",
+    "priceNote": "($90 per session)",
+    "description": "Try It Out & See How Your Body Feels (at a discounted price).",
+    "bestFor": "New clients establishing their movement baseline, goal roadmap, and system fit.",
+    "ctaLabel": "Book Now",
+    "ctaUrl": "https://book.squareup.com/appointments/lr6rbxm0ip8942/location/L4V9VE19VERVG/services",
+    "featured": false,
+    "sortOrder": 10
+  },
+  {
+    "_type": "pricingOption",
+    "slug": "10-session-pack",
+    "category": "personalTraining",
+    "title": "10 Session Pack",
+    "displayLabel": "Core Coaching (Most Popular)",
+    "price": "$1050",
+    "priceNote": "($105 per session)",
+    "description": "Build Your Routine & See Real Results.",
+    "bestFor": "Dedicated training momentum, structured progression, and regular accountability.",
+    "promoLabel": "Core Coaching (Most Popular)",
+    "ctaLabel": "Book Now",
+    "ctaUrl": "https://book.squareup.com/appointments/lr6rbxm0ip8942/location/L4V9VE19VERVG/services",
+    "featured": true,
+    "sortOrder": 20
+  },
+  {
+    "_type": "pricingOption",
+    "slug": "20-session-pack",
+    "category": "personalTraining",
+    "title": "20 Session Pack",
+    "displayLabel": "Performance Commitment (Best Value)",
+    "price": "$2000",
+    "priceNote": "($100 per session)",
+    "description": "Make a Long-Term Investment in Yourself",
+    "bestFor": "Long-term athletic development, ongoing movement mastery, and maximum per-session savings.",
+    "ctaLabel": "Book Now",
+    "ctaUrl": "https://book.squareup.com/appointments/lr6rbxm0ip8942/location/L4V9VE19VERVG/services",
+    "featured": false,
+    "sortOrder": 30
+  },
+  {
+    "_type": "pricingOption",
+    "slug": "5-class-pack",
+    "category": "groupClasses",
+    "title": "5 Class Pack",
+    "displayLabel": "5 sessions",
+    "price": "$200",
+    "priceNote": "($40 per session)",
+    "description": "Use your sessions within 3 months of purchase.",
+    "ctaLabel": "Purchase 5 Class Pack",
+    "ctaUrl": "https://square.link/u/3bsH4FNL",
+    "featured": false,
+    "sortOrder": 10
+  },
+  {
+    "_type": "pricingOption",
+    "slug": "10-class-pack",
+    "category": "groupClasses",
+    "title": "10 Class Pack",
+    "displayLabel": "10 sessions",
+    "price": "$350",
+    "priceNote": "($35 per session)",
+    "description": "Use your sessions within 6 months of purchase.",
+    "promoLabel": "More room to move",
+    "ctaLabel": "Purchase 10 Class Pack",
+    "ctaUrl": "https://square.link/u/IDxmcS4j",
+    "featured": true,
+    "sortOrder": 20
+  },
+  {
+    "_type": "pricingOption",
+    "slug": "all-inclusive-pass",
+    "category": "groupClasses",
+    "title": "All-Inclusive Pass",
+    "displayLabel": "One month · Membership",
+    "price": "$300",
+    "description": "Unlimited attendance at both Durability and Recovery classes for one month. This is a monthly membership that auto-renews.",
+    "ctaLabel": "Email Sheldon to get started",
+    "ctaUrl": "mailto:themovementprojectpdx@gmail.com?subject=All-inclusive%20class%20pass",
+    "featured": false,
+    "sortOrder": 30
+  },
+  {
+    "_type": "testimonial",
+    "slug": "jemma-zlydneva",
+    "quote": "I've been training with Sheldon consistently for over five years. Before working with him, I struggled to find a fitness routine that would stick. Today, I'm stronger than I ever imagined, and being an athlete has become part of who I am. Sheldon has helped me achieve so many goals, from conquering Spartan obstacles to building strength that supports my running. His creativity and passion for personalized programs are incredible. Whether you need gentle strengthening or a workout that leaves you breathless, he can do it all. What makes Sheldon special is his balance of kindness, patience, and knowing when to push. He listens, collaborates, and makes training challenging and fun. I trust him to help me build sustainable strength while minimizing injury risk. My goal is to stay strong, healthy, and mobile into my 80s, 90s, and beyond, and thanks to Sheldon, I'm laying that foundation today. I couldn't recommend him more highly!",
+    "author": "Jemma Zlydneva",
+    "sortOrder": 10
+  }
+]

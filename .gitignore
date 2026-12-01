@@ -5,6 +5,13 @@
 .vscode/
 .idea/
 
+# Node and Astro
+node_modules/
+.astro/
+studio/node_modules/
+studio/.sanity/
+studio/dist/
+
 # Python
 __pycache__/
 *.py[cod]
@@ -13,6 +20,7 @@ venv/
 .env
 .env.*
 !.env.local.example
+!studio/.env.example
 
 # Terraform
 terraform/.terraform/

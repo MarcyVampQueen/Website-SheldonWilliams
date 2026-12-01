@@ -1,0 +1,58 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro'
+import {fetchRequired} from '../lib/content'
+import {INTRO_SESSION_PAGE_QUERY} from '../lib/queries'
+import type {IntroSessionPage} from '../lib/types'
+
+const page = await fetchRequired<IntroSessionPage>(INTRO_SESSION_PAGE_QUERY, 'Intro Session Page')
+---
+
+<SiteLayout
+  title={page.seoTitle}
+  description={page.seoDescription}
+  canonicalPath="/intro-session.html"
+  noIndex={page.noIndex}
+>
+  <main id="top">
+    <section class="bio-section detail-page detail-hero">
+      <div class="page-wrap">
+        <p class="eyebrow">{page.eyebrow}</p>
+        <h2>{page.heading}</h2>
+        <br>
+        <p class="detail-intro">The <b>{page.sessionName}</b> {page.intro}</p>
+        <br>
+        <a class="btn btn--light" href={page.bookingUrl}>{page.bookingLabel} ↗</a>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="page-wrap detail-grid">
+        <article class="detail-card detail-card--feature">
+          <span class="service-index"></span>
+          <h2>{page.intakeHeading}</h2>
+          <p>{page.intakeIntro}</p>
+          <ul class="detail-checklist">
+            {page.intakePoints.map((point) => (
+              <li><b>{point.title}</b> — {point.body}</li>
+            ))}
+          </ul>
+          <p>{page.assessmentNote}</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="page-wrap">
+        <div class="detail-card">
+          <span class="service-index">After the session</span>
+          <h2>{page.nextHeading}</h2>
+          <p>{page.nextText}</p>
+          <div class="button-row">
+            <a class="btn btn--light" href={page.bookingUrl}>{page.nextBookingLabel} ↗</a>
+            <a class="btn btn--outline" href="/bio.html">{page.aboutLabel}</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</SiteLayout>
