@@ -8,7 +8,7 @@ const singletonTitles: Record<string, string> = {
   pricingPage: 'Pricing Page',
   classOfferingsPage: 'Class Offerings Page',
   introSessionPage: 'Intro Session Page',
-  customRoutinePage: 'Custom Studio',
+  customRoutinePage: 'Custom Routine',
   deskDecompressPage: 'Desk Decompress Page',
 }
 
