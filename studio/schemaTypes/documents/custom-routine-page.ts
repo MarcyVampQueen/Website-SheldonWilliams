@@ -2,7 +2,7 @@ import {defineArrayMember, defineField, defineType} from 'sanity'
 
 export const customRoutinePage = defineType({
   name: 'customRoutinePage',
-  title: 'Custom Studio',
+  title: 'Custom Routine',
   type: 'document',
   fields: [
     defineField({name: 'seo', type: 'seoFields', validation: (rule) => rule.required()}),
