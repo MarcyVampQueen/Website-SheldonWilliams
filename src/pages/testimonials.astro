@@ -29,7 +29,7 @@ const description = 'Client testimonials for The Movement Project.'
         {testimonials.map((testimonial) => (
           <article class="testimonial-card">
             <p class="quote-mark">“</p>
-            <p>{testimonial.quote}</p>
+            {testimonial.quote.split('\n\n').map((paragraph) => <p>{paragraph}</p>)}
             <div class="testimonial-meta">
               <strong>{testimonial.author}</strong>
             </div>
