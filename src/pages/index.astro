@@ -119,6 +119,10 @@ const titleSplashBackgroundImageUrl = page.titleSplashBackgroundImage?.asset
 
     <section class="section payment-band">
       <div class="page-wrap">
+        <div class="section-heading">
+          <p class="eyebrow">Client stories</p>
+          <h2>What others are saying.</h2>
+        </div>
         <div class="home-testimonial-quotes">
           {testimonials.map((testimonial) => (
             <blockquote>
@@ -126,6 +130,10 @@ const titleSplashBackgroundImageUrl = page.titleSplashBackgroundImage?.asset
               <cite>— {testimonial.author}</cite>
             </blockquote>
           ))}
+        </div>
+        <div class="button-row">
+          <a class="btn btn--solid" href={page.bookingPrimaryButtonUrl}>{page.bookingPrimaryButtonText} ↗</a>
+          <a class="btn btn--outline" href={page.bookingSecondaryButtonUrl}>{page.bookingSecondaryButtonText}</a>
         </div>
       </div>
     </section>
@@ -136,11 +144,11 @@ const titleSplashBackgroundImageUrl = page.titleSplashBackgroundImage?.asset
           <p class="eyebrow">{page.contactEyebrow}</p>
           <h2>{page.contactHeading}</h2>
           <p>{settings.email}</p>
+          <p><a href={settings.mapUrl} target="_blank" rel="noopener noreferrer">{settings.address}</a></p>
+          <p>{settings.phone}</p>
           {settings.socialLinks.map((link) => (
             <p><a href={link.url} target="_blank" rel="noopener noreferrer">{link.platform.toLowerCase() === 'instagram' ? 'Give us a follow on Instagram' : link.platform}</a></p>
           ))}
-          <p>{settings.phone}</p>
-          <p><a href={settings.mapUrl} target="_blank" rel="noopener noreferrer">{settings.address}</a></p>
         </div>
         <div class="contact-logo-wrap">
           <img src={settings.contactLogoPath} alt="The Movement Project logo" class="contact-logo">
