@@ -430,6 +430,28 @@ button { font: inherit; }
   gap: 10px;
   justify-content: flex-end;
 }
+.home-testimonial-quotes {
+  display: grid;
+  gap: 12px;
+  flex-basis: 100%;
+  margin-bottom: 8px;
+}
+.home-testimonial-quotes blockquote {
+  margin: 0;
+  padding-left: 14px;
+  border-left: 2px solid currentColor;
+}
+.home-testimonial-quotes p {
+  margin: 0;
+  font-size: 0.9rem;
+  font-style: italic;
+}
+.home-testimonial-quotes cite {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.75rem;
+  font-style: normal;
+}
 .contact-wrap {
   display: flex;
   align-items: center;
