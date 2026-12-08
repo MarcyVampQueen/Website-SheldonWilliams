@@ -437,6 +437,7 @@ button { font: inherit; }
   gap: 24px;
 }
 .home-testimonial-heading {
+  max-width: 670px;
   margin-bottom: 42px;
 }
 .home-testimonial-heading .eyebrow {
