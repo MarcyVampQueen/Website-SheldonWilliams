@@ -8,11 +8,16 @@
     "cssBookingURL": "https://book.squareup.com/appointments/lr6rbxm0ip8942/location/L4V9VE19VERVG/services",
     "email": "themovementprojectpdx@gmail.com",
     "phone": "(971)245-2144",
-    "address": "The Round in Beaverton, OR",
-    "mapUrl": "https://maps.apple/p/F2-yPJ7m3eZXnC",
+    "address": "4145 SW Watson Ave, Beaverton, OR 97005",
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=4145+SW+Watson+Ave%2C+Beaverton%2C+OR+97005",
     "footerCopyright": "© 2026 The Movement Project",
     "contactLogoPath": "/assets/full_logo_round_dark.jpeg",
-    "socialLinks": []
+    "socialLinks": [
+      {
+        "platform": "Instagram",
+        "url": "https://www.instagram.com/themovementprojectpdx"
+      }
+    ]
   },
   {
     "_id": "homePage",
@@ -171,15 +176,15 @@
     "eyebrow": "Class Offerings",
     "heading": "The Movement Collective",
     "subtitle": "Group coaching capped at 10 people. Two modes of training, one objective: To Move Better.",
-    "intro": "At The Movement Project, we believe training doesn't just start and end with hard workouts. To truly maximize your potential, you have to train smart—giving your body what it needs and taking care of it from multiple angles. By pairing Durability with Recovery, we give you a balanced weekly rhythm that builds resilience without burning you out. Join us Monday through Thursday evenings at 6:00 PM at",
+    "intro": "At The Movement Project, we believe training doesn't just start and end with hard workouts. To truly maximize your potential, you have to train smart—giving your body what it needs and taking care of it from multiple angles. By pairing Durability with Recovery, we give you a balanced weekly rhythm that builds resilience without burning you out. Durability meets Monday through Thursday at 6:00 PM, and Recovery meets Monday and Wednesday at 6:00 PM at",
     "trialOfferLabel": "3 Free Classes",
     "trialOfferUrl": "https://square.link/u/DFrXCxGh",
     "scheduleButtonText": "Scheduling on Website",
     "scheduleUrl": "https://app.squareup.com/appointments/book/classes/lr6rbxm0ip8942/L4V9VE19VERVG/classes",
     "scheduleEyebrow": "Current schedule",
     "scheduleHeading": "Find your next session.",
-    "locationLabel": "The Round",
-    "locationUrl": "https://maps.apple/p/F2-yPJ7m3eZXnC",
+    "locationLabel": "4145 SW Watson Ave, Beaverton, OR 97005",
+    "locationUrl": "https://www.google.com/maps/search/?api=1&query=4145+SW+Watson+Ave%2C+Beaverton%2C+OR+97005",
     "packsHeading": "Keep your momentum.",
     "packNote": "After signing up or purchasing a class pack, please email Sheldon so he knows you're joining The Movement Collective."
   },
@@ -275,7 +280,7 @@
     "_type": "classOffering",
     "slug": "durability",
     "title": "Durability",
-    "schedule": "Monday & Wednesday · 6 PM",
+    "schedule": "M, T, W & Th · 6 PM",
     "subtitle": "Strength and Movement",
     "description": "This class is built on the idea that fitness isn’t just about how much weight you can lift or how fast you are—it’s about your ability to move well, move more, and maximize your ability to live life. Using principles that expand your usable range of motion and build strength throughout every angle of those ranges, you’ll become more resilient alongside a crew of like-minded people in an environment that challenges and supports you.",
     "featured": true,
@@ -285,7 +290,7 @@
     "_type": "classOffering",
     "slug": "recovery",
     "title": "Recovery",
-    "schedule": "Tuesday & Thursday · 6 PM",
+    "schedule": "M & W · 6 PM",
     "subtitle": "Range and Reinforcement",
     "description": "Built as the ideal complement to Durability, this class is designed to give back what daily life and hard training take out. You’ll actively wake up underused muscles, articulate your joints to build a stronger mind-body connection, and expand your usable range of motion. You’ll walk out feeling noticeably lighter, looser, and confident that you made a positive change in how your body moves.\n\nDurability builds your capacity to handle whatever life throws at you; Recovery ensures your body stays open, connected, and ready for the next challenge. Together, they keep you moving better week after week.",
     "featured": false,

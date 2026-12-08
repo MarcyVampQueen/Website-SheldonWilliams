@@ -12,6 +12,7 @@ export interface SiteSettings {
   mapUrl: string
   footerCopyright: string
   contactLogoPath: string
+  socialLinks: {platform: string; url: string}[]
 }
 
 export interface PageSeo {

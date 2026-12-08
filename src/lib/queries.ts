@@ -17,7 +17,8 @@ export const SITE_SETTINGS_QUERY = defineQuery(`
     address,
     mapUrl,
     footerCopyright,
-    contactLogoPath
+    contactLogoPath,
+    socialLinks[] {platform, url}
   }
 `)
 

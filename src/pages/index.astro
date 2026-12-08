@@ -136,6 +136,9 @@ const titleSplashBackgroundImageUrl = page.titleSplashBackgroundImage?.asset
           <p class="eyebrow">{page.contactEyebrow}</p>
           <h2>{page.contactHeading}</h2>
           <p>{settings.email}</p>
+          {settings.socialLinks.map((link) => (
+            <p><a href={link.url} target="_blank" rel="noopener noreferrer">{link.platform}</a></p>
+          ))}
           <p>
             {settings.phone} · Located at
             {' '}<a href={settings.mapUrl} target="_blank" rel="noopener noreferrer">{settings.address}</a>

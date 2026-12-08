@@ -15,5 +15,6 @@ const {settings} = Astro.props
     <a href="/#contact">Contact</a> ·
     <a href="/#pricing">Pricing</a> ·
     <a href={settings.cssBookingURL}>Book</a>
+    {settings.socialLinks.map((link) => <> · <a href={link.url} target="_blank" rel="noopener noreferrer">{link.platform}</a></>)}
   </p>
 </footer>
