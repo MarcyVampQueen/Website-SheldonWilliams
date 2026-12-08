@@ -691,11 +691,23 @@ button { font: inherit; }
   align-items: start;
 }
 .testimonial-card {
+  --testimonial-accent: var(--beige);
+  --testimonial-tint: rgba(245, 245, 211, 0.075);
   border: 1px solid rgba(247, 244, 235, 0.28);
-  background: rgba(247, 244, 235, 0.02);
+  border-top: 4px solid var(--testimonial-accent);
+  background: var(--testimonial-tint);
 }
-.testimonial-card:nth-child(even) {
-  background: rgba(247, 244, 235, 0.055);
+.testimonial-card:nth-child(4n + 2) {
+  --testimonial-accent: #c5d3c3;
+  --testimonial-tint: rgba(197, 211, 195, 0.075);
+}
+.testimonial-card:nth-child(4n + 3) {
+  --testimonial-accent: #d1b798;
+  --testimonial-tint: rgba(209, 183, 152, 0.075);
+}
+.testimonial-card:nth-child(4n + 4) {
+  --testimonial-accent: #a9c2c3;
+  --testimonial-tint: rgba(169, 194, 195, 0.075);
 }
 .testimonial-card-summary {
   display: flex;
@@ -716,7 +728,7 @@ button { font: inherit; }
 }
 .quote-mark {
   margin: 0;
-  color: var(--beige);
+  color: var(--testimonial-accent, var(--beige));
   font-size: 3.8rem;
   line-height: 0.65;
 }
@@ -742,7 +754,7 @@ button { font: inherit; }
 }
 .testimonial-toggle {
   margin-left: auto;
-  color: var(--beige);
+  color: var(--testimonial-accent, var(--beige));
   font: 0.72rem 'DM Mono', monospace;
   text-transform: uppercase;
   letter-spacing: 0.06em;
