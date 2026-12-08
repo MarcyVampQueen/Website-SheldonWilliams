@@ -197,3 +197,8 @@ export interface Testimonial {
   author: string
   relationship?: string
 }
+
+export interface HomePageTestimonial {
+  homePageQuote: string
+  author: string
+}

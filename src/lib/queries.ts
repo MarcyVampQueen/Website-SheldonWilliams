@@ -240,3 +240,10 @@ export const TESTIMONIALS_QUERY = defineQuery(`
     relationship
   }
 `)
+
+export const HOME_PAGE_TESTIMONIALS_QUERY = defineQuery(`
+  *[_type == "testimonial" && defined(homePageQuote)] | order(sortOrder asc)[0...2] {
+    homePageQuote,
+    author
+  }
+`)

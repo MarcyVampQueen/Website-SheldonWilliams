@@ -2,12 +2,13 @@
 import {createImageUrlBuilder} from '@sanity/image-url'
 import SiteLayout from '../layouts/SiteLayout.astro'
 import {fetchRequired, getSiteSettings, paragraphs} from '../lib/content'
-import {HOME_PAGE_QUERY} from '../lib/queries'
-import type {HomePage} from '../lib/types'
+import {HOME_PAGE_QUERY, HOME_PAGE_TESTIMONIALS_QUERY} from '../lib/queries'
+import type {HomePage, HomePageTestimonial} from '../lib/types'
 
-const [page, settings] = await Promise.all([
+const [page, settings, testimonials] = await Promise.all([
   fetchRequired<HomePage>(HOME_PAGE_QUERY, 'Home Page'),
   getSiteSettings(),
+  fetchRequired<HomePageTestimonial[]>(HOME_PAGE_TESTIMONIALS_QUERY, 'Home Page Testimonials'),
 ])
 const imageBuilder = createImageUrlBuilder({
   projectId: import.meta.env.PUBLIC_SANITY_PROJECT_ID,
@@ -124,6 +125,14 @@ const titleSplashBackgroundImageUrl = page.titleSplashBackgroundImage?.asset
           <p>{page.bookingText}</p>
         </div>
         <div class="payment-actions">
+          <div class="home-testimonial-quotes">
+            {testimonials.map((testimonial) => (
+              <blockquote>
+                <p>“{testimonial.homePageQuote}”</p>
+                <cite>— {testimonial.author}</cite>
+              </blockquote>
+            ))}
+          </div>
           <a class="btn btn--solid" href={page.bookingPrimaryButtonUrl}>{page.bookingPrimaryButtonText} ↗</a>
           <a class="btn btn--outline" href={page.bookingSecondaryButtonUrl}>{page.bookingSecondaryButtonText}</a>
         </div>
