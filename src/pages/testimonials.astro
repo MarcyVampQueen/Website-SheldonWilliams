@@ -5,6 +5,14 @@ import {TESTIMONIALS_QUERY} from '../lib/queries'
 import type {Testimonial} from '../lib/types'
 
 const testimonials = await fetchRequired<Testimonial[]>(TESTIMONIALS_QUERY, 'Testimonials')
+const quotePreview = (quote: string) => {
+  const normalized = quote.replace(/\s+/g, ' ').trim()
+  if (normalized.length <= 150) return normalized
+
+  const preview = normalized.slice(0, 150)
+  const wordBoundary = preview.lastIndexOf(' ')
+  return `${preview.slice(0, wordBoundary > 0 ? wordBoundary : preview.length)}…`
+}
 const title = 'Testimonials | The Movement Project'
 const description = 'Client testimonials for The Movement Project.'
 ---
@@ -20,21 +28,29 @@ const description = 'Client testimonials for The Movement Project.'
       <div class="page-wrap">
         <p class="eyebrow">Testimonials</p>
         <h1>What clients are saying</h1>
-        <p class="detail-intro">Read about the experiences and progress clients have made with Sheldon.</p>
+        <p class="detail-intro">Open a story to read the full testimonial.</p>
       </div>
     </section>
 
     <section class="section">
-      <div class="page-wrap testimonial-grid testimonial-grid--single">
-        {testimonials.map((testimonial) => (
-          <article class="testimonial-card">
-            <p class="quote-mark">“</p>
-            {testimonial.quote.split('\n\n').map((paragraph) => <p>{paragraph}</p>)}
-            <div class="testimonial-meta">
-              <strong>{testimonial.author}</strong>
-            </div>
-          </article>
-        ))}
+      <div class="page-wrap">
+        <div class="testimonial-list">
+          {testimonials.map((testimonial) => (
+            <details class="testimonial-item">
+              <summary class="testimonial-summary">
+                <span class="testimonial-preview">“{quotePreview(testimonial.quote)}”</span>
+                <strong class="testimonial-author">{testimonial.author}</strong>
+                <span class="testimonial-toggle">
+                  <span class="testimonial-read-more">Read full testimonial</span>
+                  <span class="testimonial-read-less">Close testimonial</span>
+                </span>
+              </summary>
+              <div class="testimonial-content">
+                {testimonial.quote.split('\n\n').map((paragraph) => <p>{paragraph}</p>)}
+              </div>
+            </details>
+          ))}
+        </div>
       </div>
     </section>
   </main>
