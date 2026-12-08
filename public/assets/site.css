@@ -356,6 +356,9 @@ button { font: inherit; }
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 14px;
 }
+.price-grid--four {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
 .class-pack-grid {
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
@@ -658,6 +661,12 @@ button { font: inherit; }
 
 @media (max-width: 900px) {
   .price-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 1100px) {
+  .price-grid--four {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
