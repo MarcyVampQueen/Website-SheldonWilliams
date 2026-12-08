@@ -41,7 +41,7 @@ const titleSplashBackgroundImageUrl = page.titleSplashBackgroundImage?.asset
         <h1>{page.heroHeading.split('\n').map((line, index) => <>{index > 0 && <br>}{line}</>)}</h1>
         <p>{page.heroText}</p>
         <div class="button-row">
-          <a class="btn btn--light" href="#book">{page.heroPrimaryLabel}</a>
+          <a class="btn btn--light" href={settings.cssBookingURL}>{page.heroPrimaryLabel}</a>
           <a class="btn btn--outline" href="#services">{page.heroSecondaryLabel}</a>
         </div>
       </div>
@@ -118,23 +118,14 @@ const titleSplashBackgroundImageUrl = page.titleSplashBackgroundImage?.asset
     </section>
 
     <section class="section payment-band" id="book">
-      <div class="page-wrap payment-grid">
-        <div>
-          <p class="eyebrow">{page.bookingEyebrow}</p>
-          <h2>{page.bookingHeading}</h2>
-          <p>{page.bookingText}</p>
-        </div>
-        <div class="payment-actions">
-          <div class="home-testimonial-quotes">
-            {testimonials.map((testimonial) => (
-              <blockquote>
-                <p>“{testimonial.homePageQuote}”</p>
-                <cite>— {testimonial.author}</cite>
-              </blockquote>
-            ))}
-          </div>
-          <a class="btn btn--solid" href={page.bookingPrimaryButtonUrl}>{page.bookingPrimaryButtonText} ↗</a>
-          <a class="btn btn--outline" href={page.bookingSecondaryButtonUrl}>{page.bookingSecondaryButtonText}</a>
+      <div class="page-wrap">
+        <div class="home-testimonial-quotes">
+          {testimonials.map((testimonial) => (
+            <blockquote>
+              <p>“{testimonial.homePageQuote}”</p>
+              <cite>— {testimonial.author}</cite>
+            </blockquote>
+          ))}
         </div>
       </div>
     </section>
@@ -146,12 +137,10 @@ const titleSplashBackgroundImageUrl = page.titleSplashBackgroundImage?.asset
           <h2>{page.contactHeading}</h2>
           <p>{settings.email}</p>
           {settings.socialLinks.map((link) => (
-            <p><a href={link.url} target="_blank" rel="noopener noreferrer">{link.platform}</a></p>
+            <p><a href={link.url} target="_blank" rel="noopener noreferrer">{link.platform.toLowerCase() === 'instagram' ? 'Give us a follow on Instagram' : link.platform}</a></p>
           ))}
-          <p>
-            {settings.phone} · Located at
-            {' '}<a href={settings.mapUrl} target="_blank" rel="noopener noreferrer">{settings.address}</a>
-          </p>
+          <p>{settings.phone}</p>
+          <p><a href={settings.mapUrl} target="_blank" rel="noopener noreferrer">{settings.address}</a></p>
         </div>
         <div class="contact-logo-wrap">
           <img src={settings.contactLogoPath} alt="The Movement Project logo" class="contact-logo">
