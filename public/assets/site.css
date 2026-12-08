@@ -644,38 +644,101 @@ button { font: inherit; }
   margin-top: auto;
   align-self: flex-start;
 }
-.testimonial-list {
+.testimonial-hero-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: clamp(28px, 5vw, 68px);
+  align-items: center;
+}
+.testimonial-hero-copy {
+  max-width: 550px;
+}
+.testimonial-hero-image {
+  position: relative;
+  min-height: 320px;
+  height: clamp(300px, 36vw, 450px);
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid rgba(247, 244, 235, 0.3);
+  background: var(--forest);
+}
+.testimonial-hero-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 42%;
+}
+.testimonial-hero-image figcaption {
+  position: absolute;
+  right: 18px;
+  bottom: 18px;
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  max-width: 900px;
-  margin: 0 auto;
+  gap: 4px;
+  padding: 12px 16px;
+  background: var(--beige);
+  color: var(--forest-deep);
 }
-.testimonial-item {
+.testimonial-hero-image figcaption span {
+  font: 0.62rem 'DM Mono', monospace;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.testimonial-hero-image figcaption strong {
+  font-size: 1.05rem;
+}
+.testimonial-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  align-items: start;
+}
+.testimonial-card {
   border: 1px solid rgba(247, 244, 235, 0.28);
   background: rgba(247, 244, 235, 0.02);
 }
-.testimonial-summary {
+.testimonial-card:nth-child(even) {
+  background: rgba(247, 244, 235, 0.055);
+}
+.testimonial-card-summary {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 10px 24px;
-  padding: 20px 24px;
+  min-height: 265px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  padding: clamp(22px, 3vw, 30px);
   cursor: pointer;
   list-style: none;
 }
-.testimonial-summary::-webkit-details-marker {
+.testimonial-card-summary::-webkit-details-marker {
   display: none;
 }
-.testimonial-summary:focus-visible {
+.testimonial-card-summary:focus-visible {
   outline: 2px solid var(--beige);
   outline-offset: -3px;
 }
+.quote-mark {
+  margin: 0;
+  color: var(--beige);
+  font-size: 3.8rem;
+  line-height: 0.65;
+}
 .testimonial-preview {
-  flex: 1 1 100%;
+  flex: 1;
   color: #c5d3c3;
   font-style: italic;
-  line-height: 1.5;
+  font-size: 1.02rem;
+  line-height: 1.55;
+}
+.testimonial-card-footer {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(247, 244, 235, 0.2);
 }
 .testimonial-author {
   color: var(--cream);
@@ -689,14 +752,14 @@ button { font: inherit; }
   letter-spacing: 0.06em;
 }
 .testimonial-read-less,
-.testimonial-item[open] .testimonial-read-more {
+.testimonial-card[open] .testimonial-read-more {
   display: none;
 }
-.testimonial-item[open] .testimonial-read-less {
+.testimonial-card[open] .testimonial-read-less {
   display: inline;
 }
 .testimonial-content {
-  padding: 0 24px 22px;
+  padding: 0 clamp(22px, 3vw, 30px) 26px;
   color: #c5d3c3;
 }
 .testimonial-content p {
@@ -729,6 +792,15 @@ button { font: inherit; }
 }
 
 @media (max-width: 900px) {
+  .testimonial-hero-layout {
+    grid-template-columns: 1fr;
+  }
+  .testimonial-hero-copy {
+    max-width: 700px;
+  }
+  .testimonial-hero-image {
+    height: clamp(280px, 55vw, 430px);
+  }
   .nav-toggle { display: block; }
   .nav-links {
     position: absolute;
@@ -781,15 +853,20 @@ button { font: inherit; }
   .home-testimonial-quotes {
     grid-template-columns: 1fr;
   }
-  .testimonial-summary {
-    gap: 8px 16px;
-    padding: 18px;
+  .testimonial-grid {
+    grid-template-columns: 1fr;
   }
-  .testimonial-toggle {
-    margin-left: 0;
+  .testimonial-card-summary {
+    min-height: 230px;
+    padding: 22px;
   }
   .testimonial-content {
-    padding: 0 18px 18px;
+    padding: 0 22px 22px;
+  }
+  .testimonial-card-footer {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 8px;
   }
   .site-nav {
     padding-top: 16px;

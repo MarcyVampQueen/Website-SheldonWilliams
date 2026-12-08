@@ -24,25 +24,37 @@ const description = 'Client testimonials for The Movement Project.'
   noIndex
 >
   <main id="top">
-    <section class="section detail-page detail-hero">
-      <div class="page-wrap">
-        <p class="eyebrow">Testimonials</p>
-        <h1>What clients are saying</h1>
-        <p class="detail-intro">Open a story to read the full testimonial.</p>
+    <section class="section detail-page detail-hero testimonial-hero">
+      <div class="page-wrap testimonial-hero-layout">
+        <div class="testimonial-hero-copy">
+          <p class="eyebrow">Testimonials</p>
+          <h1>What clients are saying</h1>
+          <p class="detail-intro">Open a card to read the full story.</p>
+        </div>
+        <figure class="testimonial-hero-image">
+          <img src="/assets/pushup.png" alt="Sheldon doing a push-up outdoors">
+          <figcaption>
+            <span>Training for real life</span>
+            <strong>One rep at a time.</strong>
+          </figcaption>
+        </figure>
       </div>
     </section>
 
     <section class="section">
       <div class="page-wrap">
-        <div class="testimonial-list">
+        <div class="testimonial-grid">
           {testimonials.map((testimonial) => (
-            <details class="testimonial-item">
-              <summary class="testimonial-summary">
+            <details class="testimonial-card">
+              <summary class="testimonial-card-summary">
+                <span class="quote-mark" aria-hidden="true">“</span>
                 <span class="testimonial-preview">“{quotePreview(testimonial.quote)}”</span>
-                <strong class="testimonial-author">{testimonial.author}</strong>
-                <span class="testimonial-toggle">
-                  <span class="testimonial-read-more">Read full testimonial</span>
-                  <span class="testimonial-read-less">Close testimonial</span>
+                <span class="testimonial-card-footer">
+                  <strong class="testimonial-author">{testimonial.author}</strong>
+                  <span class="testimonial-toggle">
+                    <span class="testimonial-read-more">Read story</span>
+                    <span class="testimonial-read-less">Close story</span>
+                  </span>
                 </span>
               </summary>
               <div class="testimonial-content">
