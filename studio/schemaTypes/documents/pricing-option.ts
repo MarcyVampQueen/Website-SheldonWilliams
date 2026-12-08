@@ -8,11 +8,13 @@ export const pricingOption = defineType({
     defineField({name: 'title', type: 'string', validation: (rule) => rule.required()}),
     defineField({name: 'slug', type: 'slug', options: {source: 'title', maxLength: 96}, validation: (rule) => rule.required()}),
     defineField({
-      name: 'category',
+      name: 'type',
+      title: 'Type',
       type: 'string',
       options: {list: [
+        {title: 'Class', value: 'class'},
         {title: 'Personal training', value: 'personalTraining'},
-        {title: 'Group classes', value: 'groupClasses'},
+        {title: 'Program design', value: 'programDesign'},
       ]},
       validation: (rule) => rule.required(),
     }),
@@ -27,5 +29,5 @@ export const pricingOption = defineType({
     defineField({name: 'featured', type: 'boolean', initialValue: false}),
     defineField({name: 'sortOrder', type: 'number', initialValue: 100}),
   ],
-  preview: {select: {title: 'title', subtitle: 'category'}},
+  preview: {select: {title: 'title', subtitle: 'type'}},
 })

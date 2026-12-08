@@ -179,6 +179,7 @@ export interface ClassOffering {
 }
 
 export interface PricingOption {
+  type: 'class' | 'personalTraining' | 'programDesign'
   title: string
   displayLabel: string
   price: string

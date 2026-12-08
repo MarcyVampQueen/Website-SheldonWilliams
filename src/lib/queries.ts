@@ -222,13 +222,13 @@ const pricingFields = `
 `
 
 export const PERSONAL_PRICING_OPTIONS_QUERY = defineQuery(`
-  *[_type == "pricingOption" && category == "personalTraining"] | order(sortOrder asc) {
+  *[_type == "pricingOption" && type == "personalTraining"] | order(sortOrder asc) {
     ${pricingFields}
   }
 `)
 
 export const GROUP_PRICING_OPTIONS_QUERY = defineQuery(`
-  *[_type == "pricingOption" && category == "groupClasses"] | order(sortOrder asc) {
+  *[_type == "pricingOption" && type == "class"] | order(sortOrder asc) {
     ${pricingFields}
   }
 `)
