@@ -640,40 +640,66 @@ button { font: inherit; }
   margin-top: auto;
   align-self: flex-start;
 }
-.testimonial-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 18px;
-}
-.testimonial-grid--single {
-  grid-template-columns: minmax(0, 900px);
-  justify-content: center;
-}
-.testimonial-card {
-  border: 1px solid rgba(247, 244, 235, 0.28);
-  padding: clamp(24px, 4vw, 32px);
-  background: rgba(247, 244, 235, 0.02);
-}
-.quote-mark {
-  margin: 0 0 12px;
-  font-size: 3rem;
-  line-height: 1;
-  color: var(--beige);
-}
-.testimonial-card p {
-  margin: 0;
-  color: #c5d3c3;
-}
-.testimonial-meta {
-  margin-top: 18px;
+.testimonial-list {
   display: flex;
   flex-direction: column;
-  gap: 4px;
-  color: var(--cream);
+  gap: 12px;
+  max-width: 900px;
+  margin: 0 auto;
 }
-.testimonial-meta span {
-  color: #b9cbb9;
-  font-size: 0.82rem;
+.testimonial-item {
+  border: 1px solid rgba(247, 244, 235, 0.28);
+  background: rgba(247, 244, 235, 0.02);
+}
+.testimonial-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 24px;
+  padding: 20px 24px;
+  cursor: pointer;
+  list-style: none;
+}
+.testimonial-summary::-webkit-details-marker {
+  display: none;
+}
+.testimonial-summary:focus-visible {
+  outline: 2px solid var(--beige);
+  outline-offset: -3px;
+}
+.testimonial-preview {
+  flex: 1 1 100%;
+  color: #c5d3c3;
+  font-style: italic;
+  line-height: 1.5;
+}
+.testimonial-author {
+  color: var(--cream);
+  font-weight: 700;
+}
+.testimonial-toggle {
+  margin-left: auto;
+  color: var(--beige);
+  font: 0.72rem 'DM Mono', monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.testimonial-read-less,
+.testimonial-item[open] .testimonial-read-more {
+  display: none;
+}
+.testimonial-item[open] .testimonial-read-less {
+  display: inline;
+}
+.testimonial-content {
+  padding: 0 24px 22px;
+  color: #c5d3c3;
+}
+.testimonial-content p {
+  margin: 0 0 1em;
+}
+.testimonial-content p:last-child {
+  margin-bottom: 0;
 }
 
 .trail-typewriter,
@@ -750,6 +776,16 @@ button { font: inherit; }
 @media (max-width: 600px) {
   .home-testimonial-quotes {
     grid-template-columns: 1fr;
+  }
+  .testimonial-summary {
+    gap: 8px 16px;
+    padding: 18px;
+  }
+  .testimonial-toggle {
+    margin-left: 0;
+  }
+  .testimonial-content {
+    padding: 0 18px 18px;
   }
   .home-testimonial-heading h2 {
     font-size: clamp(2rem, 9vw, 2.7rem);
