@@ -691,23 +691,14 @@ button { font: inherit; }
   align-items: start;
 }
 .testimonial-card {
-  --testimonial-accent: var(--beige);
-  --testimonial-tint: rgba(245, 245, 211, 0.075);
   border: 1px solid rgba(247, 244, 235, 0.28);
-  border-top: 4px solid var(--testimonial-accent);
-  background: var(--testimonial-tint);
+  border-top: 4px solid var(--beige);
+  background: rgba(247, 244, 235, 0.02);
+  transition: background-color 0.2s ease, border-color 0.2s ease;
 }
-.testimonial-card:nth-child(4n + 2) {
-  --testimonial-accent: #c5d3c3;
-  --testimonial-tint: rgba(197, 211, 195, 0.075);
-}
-.testimonial-card:nth-child(4n + 3) {
-  --testimonial-accent: #d1b798;
-  --testimonial-tint: rgba(209, 183, 152, 0.075);
-}
-.testimonial-card:nth-child(4n + 4) {
-  --testimonial-accent: #a9c2c3;
-  --testimonial-tint: rgba(169, 194, 195, 0.075);
+.testimonial-card[open] {
+  border-color: var(--beige);
+  background: var(--beige);
 }
 .testimonial-card-summary {
   display: flex;
@@ -728,7 +719,7 @@ button { font: inherit; }
 }
 .quote-mark {
   margin: 0;
-  color: var(--testimonial-accent, var(--beige));
+  color: var(--beige);
   font-size: 3.8rem;
   line-height: 0.65;
 }
@@ -754,7 +745,7 @@ button { font: inherit; }
 }
 .testimonial-toggle {
   margin-left: auto;
-  color: var(--testimonial-accent, var(--beige));
+  color: var(--beige);
   font: 0.72rem 'DM Mono', monospace;
   text-transform: uppercase;
   letter-spacing: 0.06em;
@@ -765,6 +756,19 @@ button { font: inherit; }
 }
 .testimonial-card[open] .testimonial-read-less {
   display: inline;
+}
+.testimonial-card[open] .quote-mark,
+.testimonial-card[open] .testimonial-preview,
+.testimonial-card[open] .testimonial-author,
+.testimonial-card[open] .testimonial-toggle,
+.testimonial-card[open] .testimonial-content {
+  color: var(--forest-deep);
+}
+.testimonial-card[open] .testimonial-card-footer {
+  border-top-color: rgba(13, 39, 29, 0.2);
+}
+.testimonial-card[open] .testimonial-card-summary:focus-visible {
+  outline-color: var(--forest-deep);
 }
 .testimonial-content {
   padding: 0 clamp(22px, 3vw, 30px) 26px;
