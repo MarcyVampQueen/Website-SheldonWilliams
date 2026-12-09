@@ -764,6 +764,9 @@ button { font: inherit; }
 .testimonial-card[open] .testimonial-content {
   color: var(--forest-deep);
 }
+.testimonial-card[open] .testimonial-preview {
+  display: none;
+}
 .testimonial-card[open] .testimonial-card-footer {
   border-top-color: rgba(13, 39, 29, 0.2);
 }
