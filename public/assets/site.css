@@ -767,6 +767,14 @@ button { font: inherit; }
 .testimonial-card[open] .testimonial-preview {
   display: none;
 }
+.testimonial-card[open] .testimonial-card-summary {
+  min-height: 0;
+  gap: 0;
+  padding-bottom: 16px;
+}
+.testimonial-card[open] .quote-mark {
+  display: none;
+}
 .testimonial-card[open] .testimonial-card-footer {
   border-top-color: rgba(13, 39, 29, 0.2);
 }
