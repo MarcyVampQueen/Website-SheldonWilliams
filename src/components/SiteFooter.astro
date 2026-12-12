@@ -1,5 +1,6 @@
 ---
 import type {SiteSettings} from '../lib/content'
+import {stegaClean} from '@sanity/client/stega'
 
 interface Props {
   settings: SiteSettings
@@ -14,7 +15,7 @@ const {settings} = Astro.props
     <a href="/testimonials.html">Testimonials</a>{' · '}
     <a href="/#contact">Contact</a>{' · '}
     <a href="/#pricing">Pricing</a>{' · '}
-    <a href={settings.cssBookingURL}>Book</a>
-    {settings.socialLinks.map((link) => <> · <a href={link.url} target="_blank" rel="noopener noreferrer">{link.platform}</a></>)}
+    <a href={stegaClean(settings.cssBookingURL)}>Book</a>
+    {settings.socialLinks.map((link) => <> · <a href={stegaClean(link.url)} target="_blank" rel="noopener noreferrer">{link.platform}</a></>)}
   </p>
 </footer>

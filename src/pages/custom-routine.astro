@@ -1,10 +1,15 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro'
+import {stegaClean} from '@sanity/client/stega'
 import {fetchRequired} from '../lib/content'
 import {CUSTOM_ROUTINE_PAGE_QUERY} from '../lib/queries'
 import type {CustomRoutinePage} from '../lib/types'
 
-const page = await fetchRequired<CustomRoutinePage>(CUSTOM_ROUTINE_PAGE_QUERY, 'Custom Routine')
+const page = await fetchRequired<CustomRoutinePage>(
+  CUSTOM_ROUTINE_PAGE_QUERY,
+  'Custom Routine',
+  Astro.locals.draftMode,
+)
 ---
 
 <SiteLayout
@@ -47,8 +52,8 @@ const page = await fetchRequired<CustomRoutinePage>(CUSTOM_ROUTINE_PAGE_QUERY, '
           <h2>{page.closingHeading}</h2>
           <p>{page.closingText}</p>
           <div class="button-row">
-            <a class="btn btn--light" href={page.primaryCtaUrl}>{page.primaryCtaLabel}</a>
-            <a class="btn btn--outline" href={page.secondaryCtaUrl}>{page.secondaryCtaLabel}</a>
+            <a class="btn btn--light" href={stegaClean(page.primaryCtaUrl)}>{page.primaryCtaLabel}</a>
+            <a class="btn btn--outline" href={stegaClean(page.secondaryCtaUrl)}>{page.secondaryCtaLabel}</a>
           </div>
         </div>
       </div>

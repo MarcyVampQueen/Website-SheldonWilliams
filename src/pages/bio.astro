@@ -1,11 +1,16 @@
 ---
 import {createImageUrlBuilder} from '@sanity/image-url'
+import {stegaClean} from '@sanity/client/stega'
 import SiteLayout from '../layouts/SiteLayout.astro'
 import {fetchRequired, paragraphs} from '../lib/content'
 import {ABOUT_PAGE_QUERY} from '../lib/queries'
 import type {AboutPage} from '../lib/types'
 
-const page = await fetchRequired<AboutPage>(ABOUT_PAGE_QUERY, 'About Sheldon')
+const page = await fetchRequired<AboutPage>(
+  ABOUT_PAGE_QUERY,
+  'About Sheldon',
+  Astro.locals.draftMode,
+)
 const imageBuilder = createImageUrlBuilder({
   projectId: import.meta.env.PUBLIC_SANITY_PROJECT_ID,
   dataset: import.meta.env.PUBLIC_SANITY_DATASET || 'production',
@@ -84,7 +89,7 @@ const portraitImageUrl = page.portraitImage?.asset
         <h2>{page.closingHeading}</h2>
         <p>{page.closingText}</p>
         <p class="bio-signoff">{page.signoff}</p>
-        <a class="btn btn--solid" href={page.ctaUrl}>{page.ctaLabel}</a>
+        <a class="btn btn--solid" href={stegaClean(page.ctaUrl)}>{page.ctaLabel}</a>
       </div>
     </section>
   </main>

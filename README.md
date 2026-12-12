@@ -32,6 +32,26 @@ Singleton page documents: Site Settings, Home, About Sheldon, Pricing, Class Off
 
 The fixed site layout and navigation stay in code. Sanity controls the content and URLs displayed inside the existing design. Existing authored content is included in `studio/initial-content.json` for import into a new dataset.
 
+## Draft preview
+
+The Studio's Presentation tool can show unpublished Sanity content in a named, server-rendered Cloudflare Preview while the public site remains static and published-only. The preview uses an eight-hour signed, HTTP-only session cookie and a server-only Sanity Viewer token. Preview responses are private, uncached, and marked `noindex, nofollow`.
+
+To configure it:
+
+1. Create a Sanity API token with Viewer permissions. Do not commit it or put it in a `PUBLIC_` variable. Copy `.dev.vars.example` to `.dev.vars` for local use and set `SANITY_API_READ_TOKEN`.
+2. Set `PUBLIC_SANITY_STUDIO_URL` to the deployed or local Studio origin. Set `SANITY_STUDIO_PREVIEW_URL` in `studio/.env.local` to the preview frontend origin.
+3. Add the local and deployed preview origins to the Sanity project's CORS settings with credentials enabled.
+4. Start the preview frontend with `SANITY_PREVIEW_BUILD=true npm run dev`, then run `npm run dev` from `studio/` and open the Presentation tool.
+5. Deploy the named Preview with:
+
+   ```sh
+   PUBLIC_SANITY_STUDIO_URL=https://your-studio-url \
+   SANITY_PREVIEW_BUILD=true \
+   npx cf previews deploy --preview-name sanity-content --secrets-file .dev.vars
+   ```
+
+   Set `SANITY_STUDIO_PREVIEW_URL` to the resulting Worker Preview URL when building or deploying Studio. The named Preview is separate from the public Cloudflare Pages deployment and must be redeployed when preview-related code changes.
+
 ## Existing email form
 
 The no-index `/collect-email.html` page remains connected to the existing Google Apps Script endpoint. The Sanity content model does not store form submissions. Verify the endpoint, its privacy notice, consent language, and delivery workflow before relying on it for the free reset.

@@ -1,5 +1,5 @@
-import {sanityClient} from 'sanity:client'
 import {SITE_SETTINGS_QUERY} from './queries'
+import {fetchContent} from './sanity-preview'
 
 export interface SiteSettings {
   siteName: string
@@ -24,12 +24,13 @@ export interface PageSeo {
 export async function fetchRequired<T>(
   query: string,
   documentName: string,
+  draftMode = false,
 ): Promise<T> {
   if (!import.meta.env.PUBLIC_SANITY_PROJECT_ID) {
     throw new Error('PUBLIC_SANITY_PROJECT_ID is required to build the Sanity-powered site.')
   }
 
-  const document = await sanityClient.fetch<T | null>(query)
+  const document = await fetchContent<T | null>(query, draftMode)
   if (document === null) {
     throw new Error(`Published Sanity content is missing: ${documentName}.`)
   }
@@ -37,8 +38,8 @@ export async function fetchRequired<T>(
   return document
 }
 
-export async function getSiteSettings(): Promise<SiteSettings> {
-  return fetchRequired<SiteSettings>(SITE_SETTINGS_QUERY, 'Site Settings')
+export async function getSiteSettings(draftMode = false): Promise<SiteSettings> {
+  return fetchRequired<SiteSettings>(SITE_SETTINGS_QUERY, 'Site Settings', draftMode)
 }
 
 export function paragraphs(text: string): string[] {

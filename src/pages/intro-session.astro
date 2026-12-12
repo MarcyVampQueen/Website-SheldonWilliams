@@ -1,10 +1,15 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro'
+import {stegaClean} from '@sanity/client/stega'
 import {fetchRequired} from '../lib/content'
 import {INTRO_SESSION_PAGE_QUERY} from '../lib/queries'
 import type {IntroSessionPage} from '../lib/types'
 
-const page = await fetchRequired<IntroSessionPage>(INTRO_SESSION_PAGE_QUERY, 'Intro Session Page')
+const page = await fetchRequired<IntroSessionPage>(
+  INTRO_SESSION_PAGE_QUERY,
+  'Intro Session Page',
+  Astro.locals.draftMode,
+)
 ---
 
 <SiteLayout
@@ -21,7 +26,7 @@ const page = await fetchRequired<IntroSessionPage>(INTRO_SESSION_PAGE_QUERY, 'In
         <br>
         <p class="detail-intro">The <b>{page.sessionName}</b> {page.intro}</p>
         <br>
-        <a class="btn btn--light" href={page.bookingUrl}>{page.bookingLabel} ↗</a>
+        <a class="btn btn--light" href={stegaClean(page.bookingUrl)}>{page.bookingLabel} ↗</a>
       </div>
     </section>
 
@@ -48,8 +53,8 @@ const page = await fetchRequired<IntroSessionPage>(INTRO_SESSION_PAGE_QUERY, 'In
           <h2>{page.nextHeading}</h2>
           <p>{page.nextText}</p>
           <div class="button-row">
-            <a class="btn btn--light" href={page.nextBookingUrl}>{page.nextBookingLabel} ↗</a>
-            <a class="btn btn--outline" href={page.aboutUrl}>{page.aboutLabel}</a>
+            <a class="btn btn--light" href={stegaClean(page.nextBookingUrl)}>{page.nextBookingLabel} ↗</a>
+            <a class="btn btn--outline" href={stegaClean(page.aboutUrl)}>{page.aboutLabel}</a>
           </div>
         </div>
       </div>

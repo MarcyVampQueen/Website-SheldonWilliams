@@ -1,14 +1,19 @@
 ---
 import {createImageUrlBuilder} from '@sanity/image-url'
+import {stegaClean} from '@sanity/client/stega'
 import SiteLayout from '../layouts/SiteLayout.astro'
 import {fetchRequired, getSiteSettings, paragraphs} from '../lib/content'
 import {HOME_PAGE_QUERY, HOME_PAGE_TESTIMONIALS_QUERY} from '../lib/queries'
 import type {HomePage, HomePageTestimonial} from '../lib/types'
 
 const [page, settings, testimonials] = await Promise.all([
-  fetchRequired<HomePage>(HOME_PAGE_QUERY, 'Home Page'),
-  getSiteSettings(),
-  fetchRequired<HomePageTestimonial[]>(HOME_PAGE_TESTIMONIALS_QUERY, 'Home Page Testimonials'),
+  fetchRequired<HomePage>(HOME_PAGE_QUERY, 'Home Page', Astro.locals.draftMode),
+  getSiteSettings(Astro.locals.draftMode),
+  fetchRequired<HomePageTestimonial[]>(
+    HOME_PAGE_TESTIMONIALS_QUERY,
+    'Home Page Testimonials',
+    Astro.locals.draftMode,
+  ),
 ])
 const imageBuilder = createImageUrlBuilder({
   projectId: import.meta.env.PUBLIC_SANITY_PROJECT_ID,
@@ -41,7 +46,7 @@ const titleSplashBackgroundImageUrl = page.titleSplashBackgroundImage?.asset
         <h1>{page.heroHeading.split('\n').map((line, index) => <>{index > 0 && <br>}{line}</>)}</h1>
         <p>{page.heroText}</p>
         <div class="button-row">
-          <a class="btn btn--light" href={settings.cssBookingURL}>{page.heroPrimaryLabel}</a>
+          <a class="btn btn--light" href={stegaClean(settings.cssBookingURL)}>{page.heroPrimaryLabel}</a>
           <a class="btn btn--outline" href="#services">{page.heroSecondaryLabel}</a>
         </div>
       </div>
@@ -60,7 +65,7 @@ const titleSplashBackgroundImageUrl = page.titleSplashBackgroundImage?.asset
             <article class={`service-card${card.accent ? ' service-card--accent' : ''}`}>
               <h3>{card.title}</h3>
               <p>{card.body}</p>
-              <a class="btn btn--outline" href={card.href}>{card.ctaLabel}</a>
+              <a class="btn btn--outline" href={stegaClean(card.href)}>{card.ctaLabel}</a>
             </article>
           ))}
         </div>
@@ -76,8 +81,8 @@ const titleSplashBackgroundImageUrl = page.titleSplashBackgroundImage?.asset
           <p>{page.pricingFollowup}</p>
         </div>
         <div class="payment-actions">
-          <a class="btn btn--solid" href={page.pricingPrimaryHref}>{page.pricingPrimaryLabel}</a>
-          <a class="btn btn--outline" href={page.pricingSecondaryHref}>{page.pricingSecondaryLabel}</a>
+          <a class="btn btn--solid" href={stegaClean(page.pricingPrimaryHref)}>{page.pricingPrimaryLabel}</a>
+          <a class="btn btn--outline" href={stegaClean(page.pricingSecondaryHref)}>{page.pricingSecondaryLabel}</a>
         </div>
       </div>
     </section>
@@ -100,7 +105,7 @@ const titleSplashBackgroundImageUrl = page.titleSplashBackgroundImage?.asset
     <section class="section" id="reset">
       <div class="page-wrap">
         <div class="reset-card">
-          <a class="video-placeholder" href={page.resetButtonUrl} aria-label="Watch the 15 minute training reset">
+          <a class="video-placeholder" href={stegaClean(page.resetButtonUrl)} aria-label="Watch the 15 minute training reset">
             <img src="/assets/pushup.png" alt={page.resetImageAlt}>
             <span class="video-note">reset routine / 5 minutes</span>
             <span class="video-play">▶</span>
@@ -109,7 +114,7 @@ const titleSplashBackgroundImageUrl = page.titleSplashBackgroundImage?.asset
             <p class="eyebrow">{page.resetEyebrow}</p>
             <h2>{page.resetHeading}</h2>
             <p>{page.resetDescription}</p>
-            <a class="btn btn--solid" href={page.resetButtonUrl}>{page.resetButtonText} ↗</a>
+            <a class="btn btn--solid" href={stegaClean(page.resetButtonUrl)}>{page.resetButtonText} ↗</a>
             <p>Like how your body feels after that? Take a look our Desk Decompress routine!</p>
             <a class="btn btn--outline" href="/desk-decompress.html">Decompress</a>
           </div>
@@ -132,7 +137,7 @@ const titleSplashBackgroundImageUrl = page.titleSplashBackgroundImage?.asset
           ))}
         </div>
         <div class="button-row">
-          <a class="btn btn--solid" href={page.bookingSecondaryButtonUrl}>{page.bookingSecondaryButtonText}</a>
+          <a class="btn btn--solid" href={stegaClean(page.bookingSecondaryButtonUrl)}>{page.bookingSecondaryButtonText}</a>
           <a class="btn btn--outline" href="/testimonials.html">Read More Testimonials</a>
         </div>
       </div>
@@ -144,14 +149,14 @@ const titleSplashBackgroundImageUrl = page.titleSplashBackgroundImage?.asset
           <p class="eyebrow">{page.contactEyebrow}</p>
           <h2>{page.contactHeading}</h2>
           <p>{settings.email}</p>
-          <p><a href={settings.mapUrl} target="_blank" rel="noopener noreferrer">{settings.address}</a></p>
+          <p><a href={stegaClean(settings.mapUrl)} target="_blank" rel="noopener noreferrer">{settings.address}</a></p>
           <p>{settings.phone}</p>
           {settings.socialLinks.map((link) => (
-            <p><a href={link.url} target="_blank" rel="noopener noreferrer">{link.platform.toLowerCase() === 'instagram' ? 'Give us a follow on Instagram' : link.platform}</a></p>
+            <p><a href={stegaClean(link.url)} target="_blank" rel="noopener noreferrer">{stegaClean(link.platform).toLowerCase() === 'instagram' ? 'Give us a follow on Instagram' : link.platform}</a></p>
           ))}
         </div>
         <div class="contact-logo-wrap">
-          <img src={settings.contactLogoPath} alt="The Movement Project logo" class="contact-logo">
+          <img src={stegaClean(settings.contactLogoPath)} alt="The Movement Project logo" class="contact-logo">
         </div>
       </div>
     </section>

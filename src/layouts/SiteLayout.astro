@@ -1,7 +1,10 @@
 ---
 import SiteHeader from '../components/SiteHeader.astro'
 import SiteFooter from '../components/SiteFooter.astro'
+import DisableDraftMode from '../components/DisableDraftMode.astro'
 import {getSiteSettings, siteUrl, type PageSeo, type SiteSettings} from '../lib/content'
+import {stegaClean} from '@sanity/client/stega'
+import {VisualEditing} from '@sanity/astro/visual-editing'
 
 interface Props extends Partial<PageSeo> {
   title: string
@@ -12,7 +15,7 @@ interface Props extends Partial<PageSeo> {
 }
 
 const {title, description, canonicalPath, noIndex = false, home = false} = Astro.props
-const settings = Astro.props.settings ?? await getSiteSettings()
+const settings = Astro.props.settings ?? await getSiteSettings(Astro.locals.draftMode)
 const canonical = siteUrl(canonicalPath)
 ---
 
@@ -21,17 +24,17 @@ const canonical = siteUrl(canonicalPath)
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content={description}>
+    <meta name="description" content={stegaClean(description)}>
     {noIndex && <meta name="robots" content="noindex, follow">}
     <link rel="canonical" href={canonical}>
     <meta property="og:type" content="website">
-    <meta property="og:site_name" content={settings.siteName}>
-    <meta property="og:title" content={title}>
-    <meta property="og:description" content={description}>
+    <meta property="og:site_name" content={stegaClean(settings.siteName)}>
+    <meta property="og:title" content={stegaClean(title)}>
+    <meta property="og:description" content={stegaClean(description)}>
     <meta property="og:url" content={canonical}>
     <meta property="og:image" content={siteUrl('/assets/full_logo_round_dark.jpeg')}>
     <meta name="twitter:card" content="summary">
-    <title>{title}</title>
+    <title>{stegaClean(title)}</title>
     <link rel="icon" type="image/png" href="/favicon.png">
     <link rel="stylesheet" href="/assets/site.css">
   </head>
@@ -39,6 +42,8 @@ const canonical = siteUrl(canonicalPath)
     <SiteHeader settings={settings} home={home} />
     <slot />
     <SiteFooter settings={settings} />
+    <VisualEditing enabled={Astro.locals.draftMode} />
+    {Astro.locals.draftMode && <DisableDraftMode />}
     <script src="/assets/site.js" is:inline></script>
   </body>
 </html>

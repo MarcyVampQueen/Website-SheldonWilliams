@@ -28,25 +28,43 @@ Set these build environment variables for production and preview builds:
 | `PUBLIC_SANITY_PROJECT_ID` | The new Sanity project ID |
 | `PUBLIC_SANITY_DATASET` | `production` (or the selected published dataset) |
 | `PUBLIC_SITE_URL` | `https://themovementprojectpdx.com` |
+| `PUBLIC_SANITY_STUDIO_URL` | The deployed Sanity Studio origin |
 
 No Sanity token is needed for the public published-content build. Do not add Sanity tokens or the Cloudflare deploy-hook URL to the repository or expose them through `PUBLIC_` variables.
 
 Cloudflare Pages builds and deploys code changes from the connected Git repository. This repository no longer has a GitHub Actions workflow; before pushing, run `npm run check && npm run build` and `npm --prefix studio run check && npm --prefix studio run build`.
 
-## 3. Rebuild on content publishing
+## 3. Deploy the Studio Presentation Preview
+
+The Presentation tool uses a named server-rendered Cloudflare Preview instead of Cloudflare Pages. This keeps draft access separate from the static public site.
+
+1. Create a server-only Sanity API token with Viewer permissions and place it only in local `.dev.vars` as `SANITY_API_READ_TOKEN`.
+2. Ensure the Worker Preview origin is allowed by Sanity CORS with credentials.
+3. Deploy the named Preview with:
+
+   ```sh
+   PUBLIC_SANITY_STUDIO_URL=https://your-studio-url \
+   SANITY_PREVIEW_BUILD=true \
+   npx cf previews deploy --preview-name sanity-content --secrets-file .dev.vars
+   ```
+
+4. Set `SANITY_STUDIO_PREVIEW_URL` to the resulting Preview URL, then rebuild and deploy the Studio.
+5. Redeploy the named Preview after preview integration changes. Public content publishing continues to rebuild only the static Pages site.
+
+## 4. Rebuild on content publishing
 
 1. Create a Cloudflare Pages Deploy Hook for the production branch.
 2. Configure a Sanity webhook to call that hook when published documents in the production dataset change.
 3. Keep the unique Deploy Hook URL only in Sanity's webhook configuration.
 4. Publish a small content edit and verify Cloudflare completes a new Astro build.
 
-## 4. Domain cutover
+## 5. Domain cutover
 
 Verify control of the existing domain and Cloudflare account before changing DNS. Any legacy AWS S3/CloudFront or Route 53 resources and their state are outside this repository; leave them untouched until the Cloudflare site is verified and the domain cutover is approved. DNS changes can interrupt the current production site.
 
 Preserve the existing `.html` URLs and canonical metadata. Check the home page, navigation, contact and booking links, sitemap, robots rules, and the legacy no-index email form on the Cloudflare preview before changing production DNS.
 
-## 5. Launch checks
+## 6. Launch checks
 
 - Confirm the content import is published and the Cloudflare production build succeeds.
 - Test desktop and mobile layouts against the current site; the CSS, images, and overall visual treatment should remain unchanged.

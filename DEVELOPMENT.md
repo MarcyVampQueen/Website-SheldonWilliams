@@ -45,11 +45,27 @@ The seed script creates singleton documents with their fixed singleton IDs and c
 
 The Astro build reads published Sanity content. Publish the imported documents before building the public site. Image files from the current site remain in `public/assets`; the initial import does not upload those assets into Sanity.
 
+## Sanity Presentation preview
+
+The normal `npm run build` remains a static published-content build. To run a local request-time preview:
+
+```sh
+cp .dev.vars.example .dev.vars
+# Add a Sanity Viewer token to SANITY_API_READ_TOKEN in .dev.vars.
+SANITY_PREVIEW_BUILD=true npm run dev
+```
+
+Set `PUBLIC_SANITY_STUDIO_URL` in `.env.local` to the Studio origin and `SANITY_STUDIO_PREVIEW_URL` in `studio/.env.local` to the frontend origin. Add both preview origins to Sanity CORS with credentials.
+
+The Viewer token stays server-only. The `.dev.vars` file and Cloudflare local state are ignored by Git.
+
 ## Validation
 
 ```sh
 npm run check
 npm run build
+node --test tests/preview-session.test.mjs
+npm run build:content-preview
 ```
 
 `npm run build` requires the Sanity project configuration and all referenced published content. Never substitute the Summit ATA project credentials or dataset.

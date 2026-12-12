@@ -1,10 +1,15 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro'
+import {stegaClean} from '@sanity/client/stega'
 import {fetchRequired} from '../lib/content'
 import {DESK_DECOMPRESS_PAGE_QUERY} from '../lib/queries'
 import type {DeskDecompressPage} from '../lib/types'
 
-const page = await fetchRequired<DeskDecompressPage>(DESK_DECOMPRESS_PAGE_QUERY, 'Desk Decompress Page')
+const page = await fetchRequired<DeskDecompressPage>(
+  DESK_DECOMPRESS_PAGE_QUERY,
+  'Desk Decompress Page',
+  Astro.locals.draftMode,
+)
 ---
 
 <SiteLayout
@@ -25,7 +30,7 @@ const page = await fetchRequired<DeskDecompressPage>(DESK_DECOMPRESS_PAGE_QUERY,
     <section class="section" id="reset">
       <div class="page-wrap">
         <div class="reset-card">
-          <a class="video-placeholder" href={page.videoUrl} aria-label="Watch the 15 minute training reset">
+          <a class="video-placeholder" href={stegaClean(page.videoUrl)} aria-label="Watch the 15 minute training reset">
             <img src="/assets/pushup.png" alt={page.videoAlt}>
             <span class="video-note">{page.videoNote}</span>
             <span class="video-play">▶</span>
@@ -34,9 +39,9 @@ const page = await fetchRequired<DeskDecompressPage>(DESK_DECOMPRESS_PAGE_QUERY,
             <p class="eyebrow">{page.sectionEyebrow}</p>
             <h2>{page.sectionHeading}</h2>
             <p>{page.sectionText}</p>
-            <a class="btn btn--outline" href={page.videoUrl}>{page.watchLabel} ↗</a>
+            <a class="btn btn--outline" href={stegaClean(page.videoUrl)}>{page.watchLabel} ↗</a>
             <p></p>
-            <a class="btn btn--solid" href={page.videoUrl}>{page.purchaseLabel} ↗</a>
+            <a class="btn btn--solid" href={stegaClean(page.videoUrl)}>{page.purchaseLabel} ↗</a>
           </div>
         </div>
       </div>

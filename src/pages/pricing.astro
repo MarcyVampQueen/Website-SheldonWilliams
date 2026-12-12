@@ -1,12 +1,21 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro'
+import {stegaClean} from '@sanity/client/stega'
 import {fetchRequired, paragraphs} from '../lib/content'
 import {PERSONAL_PRICING_OPTIONS_QUERY, PRICING_PAGE_QUERY} from '../lib/queries'
 import type {PricingOption, PricingPage} from '../lib/types'
 
 const [page, options] = await Promise.all([
-  fetchRequired<PricingPage>(PRICING_PAGE_QUERY, 'Pricing Page'),
-  fetchRequired<PricingOption[]>(PERSONAL_PRICING_OPTIONS_QUERY, 'Personal Training Pricing Options'),
+  fetchRequired<PricingPage>(
+    PRICING_PAGE_QUERY,
+    'Pricing Page',
+    Astro.locals.draftMode,
+  ),
+  fetchRequired<PricingOption[]>(
+    PERSONAL_PRICING_OPTIONS_QUERY,
+    'Personal Training Pricing Options',
+    Astro.locals.draftMode,
+  ),
 ])
 ---
 
@@ -51,7 +60,7 @@ const [page, options] = await Promise.all([
           {page.sessionPoints.map((point) => <li>{point}</li>)}
         </ul>
         <br>
-        <a class="btn btn--outline" href={page.bookingUrl}>{page.bookingLabel} ↗</a>
+        <a class="btn btn--outline" href={stegaClean(page.bookingUrl)}>{page.bookingLabel} ↗</a>
       </div>
     </section>
   </main>

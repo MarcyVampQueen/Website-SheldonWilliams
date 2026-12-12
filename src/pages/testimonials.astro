@@ -1,12 +1,17 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro'
+import {stegaClean} from '@sanity/client/stega'
 import {fetchRequired} from '../lib/content'
 import {TESTIMONIALS_QUERY} from '../lib/queries'
 import type {Testimonial} from '../lib/types'
 
-const testimonials = await fetchRequired<Testimonial[]>(TESTIMONIALS_QUERY, 'Testimonials')
+const testimonials = await fetchRequired<Testimonial[]>(
+  TESTIMONIALS_QUERY,
+  'Testimonials',
+  Astro.locals.draftMode,
+)
 const quotePreview = (quote: string) => {
-  const normalized = quote.replace(/\s+/g, ' ').trim()
+  const normalized = stegaClean(quote).replace(/\s+/g, ' ').trim()
   if (normalized.length <= 150) return normalized
 
   const preview = normalized.slice(0, 150)

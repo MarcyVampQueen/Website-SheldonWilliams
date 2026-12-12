@@ -1,13 +1,26 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro'
+import {stegaClean} from '@sanity/client/stega'
 import {fetchRequired, paragraphs} from '../lib/content'
 import {CLASS_OFFERINGS_PAGE_QUERY, CLASS_OFFERINGS_QUERY, GROUP_PRICING_OPTIONS_QUERY} from '../lib/queries'
 import type {ClassOffering, ClassOfferingsPage, PricingOption} from '../lib/types'
 
 const [page, classes, packs] = await Promise.all([
-  fetchRequired<ClassOfferingsPage>(CLASS_OFFERINGS_PAGE_QUERY, 'Class Offerings Page'),
-  fetchRequired<ClassOffering[]>(CLASS_OFFERINGS_QUERY, 'Class Offerings'),
-  fetchRequired<PricingOption[]>(GROUP_PRICING_OPTIONS_QUERY, 'Group Class Pricing Options'),
+  fetchRequired<ClassOfferingsPage>(
+    CLASS_OFFERINGS_PAGE_QUERY,
+    'Class Offerings Page',
+    Astro.locals.draftMode,
+  ),
+  fetchRequired<ClassOffering[]>(
+    CLASS_OFFERINGS_QUERY,
+    'Class Offerings',
+    Astro.locals.draftMode,
+  ),
+  fetchRequired<PricingOption[]>(
+    GROUP_PRICING_OPTIONS_QUERY,
+    'Group Class Pricing Options',
+    Astro.locals.draftMode,
+  ),
 ])
 ---
 
@@ -24,11 +37,11 @@ const [page, classes, packs] = await Promise.all([
         <h1>{page.heading}</h1>
         <h3>{page.subtitle}</h3>
         <p class="detail-intro">
-          {page.intro} <a href={page.locationUrl} target="_blank" rel="noopener noreferrer">{page.locationLabel}</a>.
+          {page.intro} <a href={stegaClean(page.locationUrl)} target="_blank" rel="noopener noreferrer">{page.locationLabel}</a>.
         </p>
         <div class="button-row">
-          <a class="btn btn--light" href={page.scheduleUrl}>{page.scheduleButtonText} ↗</a>
-          <a class="btn btn--outline" href={page.trialOfferUrl}>{page.trialOfferLabel} ↗</a>
+          <a class="btn btn--light" href={stegaClean(page.scheduleUrl)}>{page.scheduleButtonText} ↗</a>
+          <a class="btn btn--outline" href={stegaClean(page.trialOfferUrl)}>{page.trialOfferLabel} ↗</a>
         </div>
       </div>
     </section>
@@ -66,7 +79,7 @@ const [page, classes, packs] = await Promise.all([
               <strong class="price">{pack.price}</strong>
               {pack.priceNote && <strong><small>{pack.priceNote}</small></strong>}
               <p>{pack.description}</p>
-              <a class={`btn ${pack.featured ? 'btn--solid' : 'btn--outline'}`} href={pack.ctaUrl}>{pack.ctaLabel} ↗</a>
+              <a class={`btn ${pack.featured ? 'btn--solid' : 'btn--outline'}`} href={stegaClean(pack.ctaUrl)}>{pack.ctaLabel} ↗</a>
             </article>
           ))}
         </div>
