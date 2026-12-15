@@ -1,0 +1,7 @@
+{
+  "extends": "astro/tsconfigs/strict",
+  "compilerOptions": {
+    "types": ["@sanity/astro/module", "node"]
+  },
+  "exclude": ["studio/**", "node_modules/**", "dist/**"]
+}

@@ -1,0 +1,162 @@
+---
+import {createImageUrlBuilder} from '@sanity/image-url'
+import {stegaClean} from '@sanity/client/stega'
+import SiteLayout from '../layouts/SiteLayout.astro'
+import {fetchRequired, getSiteSettings, paragraphs} from '../lib/content'
+import {HOME_PAGE_QUERY, HOME_PAGE_TESTIMONIALS_QUERY} from '../lib/queries'
+import type {HomePage, HomePageTestimonial} from '../lib/types'
+
+const [page, settings, testimonials] = await Promise.all([
+  fetchRequired<HomePage>(HOME_PAGE_QUERY, 'Home Page', Astro.locals.draftMode),
+  getSiteSettings(Astro.locals.draftMode),
+  fetchRequired<HomePageTestimonial[]>(
+    HOME_PAGE_TESTIMONIALS_QUERY,
+    'Home Page Testimonials',
+    Astro.locals.draftMode,
+  ),
+])
+const imageBuilder = createImageUrlBuilder({
+  projectId: import.meta.env.PUBLIC_SANITY_PROJECT_ID,
+  dataset: import.meta.env.PUBLIC_SANITY_DATASET || 'production',
+})
+const aboutImageUrl = page.aboutImage?.asset
+  ? imageBuilder.image(page.aboutImage).width(960).url()
+  : '/assets/profile_looking_away.jpeg'
+const titleSplashBackgroundImageUrl = page.titleSplashBackgroundImage?.asset
+  ? imageBuilder.image(page.titleSplashBackgroundImage).width(1600).url()
+  : null
+---
+
+<SiteLayout
+  title={page.seoTitle}
+  description={page.seoDescription}
+  canonicalPath="/"
+  noIndex={page.noIndex}
+  settings={settings}
+  home
+>
+  <main id="top">
+    <section
+      class="page-wrap hero"
+      style={titleSplashBackgroundImageUrl ? `--hero-background-image: url("${titleSplashBackgroundImageUrl}")` : undefined}
+    >
+      <div class="hero-copy">
+        <br>
+        <p class="eyebrow">{page.heroEyebrow}</p>
+        <h1>{page.heroHeading.split('\n').map((line, index) => <>{index > 0 && <br>}{line}</>)}</h1>
+        <p>{page.heroText}</p>
+        <div class="button-row">
+          <a class="btn btn--light" href={stegaClean(settings.cssBookingURL)}>{page.heroPrimaryLabel}</a>
+          <a class="btn btn--outline" href="#services">{page.heroSecondaryLabel}</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="services">
+      <div class="page-wrap">
+        <div class="section-heading">
+          <p class="eyebrow">{page.servicesEyebrow}</p>
+          <h2>{page.servicesHeading}</h2>
+          <p>{page.servicesIntroOne}</p>
+          <p>{page.servicesIntroTwo}</p>
+        </div>
+        <div class="service-grid service-grid--three">
+          {page.serviceCards.map((card) => (
+            <article class={`service-card${card.accent ? ' service-card--accent' : ''}`}>
+              <h3>{card.title}</h3>
+              <p>{card.body}</p>
+              <a class="btn btn--outline" href={stegaClean(card.href)}>{card.ctaLabel}</a>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="section payment-band" id="pricing">
+      <div class="page-wrap payment-grid">
+        <div>
+          <p class="eyebrow">{page.pricingEyebrow}</p>
+          <h2>{page.pricingHeading}</h2>
+          <p>The <b>{page.pricingSessionName}</b> {page.pricingText}</p>
+          <p>{page.pricingFollowup}</p>
+        </div>
+        <div class="payment-actions">
+          <a class="btn btn--solid" href={stegaClean(page.pricingPrimaryHref)}>{page.pricingPrimaryLabel}</a>
+          <a class="btn btn--outline" href={stegaClean(page.pricingSecondaryHref)}>{page.pricingSecondaryLabel}</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="page-wrap about-grid">
+        <div class="about-copy">
+          <p class="eyebrow">{page.aboutEyebrow}</p>
+          <h2>{page.aboutHeading}</h2>
+          {paragraphs(page.aboutText).map((paragraph) => <p>{paragraph}</p>)}
+          <a class="btn btn--outline" href="/bio.html">Learn More About Sheldon</a>
+        </div>
+        <div class="about-photo">
+          <img src={aboutImageUrl} alt={page.aboutImage?.alt || 'Portrait of Sheldon'}>
+          <p class="image-note">Sheldon Williams</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="reset">
+      <div class="page-wrap">
+        <div class="reset-card">
+          <a class="video-placeholder" href={stegaClean(page.resetButtonUrl)} aria-label="Watch the 15 minute training reset">
+            <img src="/assets/pushup.png" alt={page.resetImageAlt}>
+            <span class="video-note">reset routine / 5 minutes</span>
+            <span class="video-play">▶</span>
+          </a>
+          <div class="reset-copy">
+            <p class="eyebrow">{page.resetEyebrow}</p>
+            <h2>{page.resetHeading}</h2>
+            <p>{page.resetDescription}</p>
+            <a class="btn btn--solid" href={stegaClean(page.resetButtonUrl)}>{page.resetButtonText} ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section payment-band">
+      <div class="page-wrap">
+        <div class="home-testimonial-heading">
+          <p class="eyebrow">Client stories</p>
+          <h2>What others are saying.</h2>
+        </div>
+        <div class="home-testimonial-quotes">
+          {testimonials.map((testimonial) => (
+            <blockquote>
+              <p>“{testimonial.homePageQuote}”</p>
+              <cite>— {testimonial.author}</cite>
+            </blockquote>
+          ))}
+        </div>
+        <div class="button-row">
+          <a class="btn btn--solid" href={stegaClean(page.bookingSecondaryButtonUrl)}>{page.bookingSecondaryButtonText}</a>
+          <a class="btn btn--outline" href="/testimonials.html">Read More Testimonials</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="page-wrap contact-wrap">
+        <div class="section-heading contact-copy">
+          <p class="eyebrow">{page.contactEyebrow}</p>
+          <h2>{page.contactHeading}</h2>
+          <p>{settings.email}</p>
+          <p><a href={stegaClean(settings.mapUrl)} target="_blank" rel="noopener noreferrer">{settings.address}</a></p>
+          <p>{settings.phone}</p>
+          {settings.socialLinks.map((link) => (
+            <p><a href={stegaClean(link.url)} target="_blank" rel="noopener noreferrer">{stegaClean(link.platform).toLowerCase() === 'instagram' ? 'Give us a follow on Instagram' : link.platform}</a></p>
+          ))}
+        </div>
+        <div class="contact-logo-wrap">
+          <img src={stegaClean(settings.contactLogoPath)} alt="The Movement Project logo" class="contact-logo">
+        </div>
+      </div>
+    </section>
+  </main>
+</SiteLayout>

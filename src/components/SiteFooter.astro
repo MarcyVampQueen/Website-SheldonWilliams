@@ -1,0 +1,21 @@
+---
+import type {SiteSettings} from '../lib/content'
+import {stegaClean} from '@sanity/client/stega'
+
+interface Props {
+  settings: SiteSettings
+}
+
+const {settings} = Astro.props
+---
+
+<footer class="site-footer">
+  <p>{settings.footerCopyright}</p>
+  <p>
+    <a href="/testimonials.html">Testimonials</a>{' · '}
+    <a href="/#contact">Contact</a>{' · '}
+    <a href="/#pricing">Pricing</a>{' · '}
+    <a href={stegaClean(settings.cssBookingURL)}>Book</a>
+    {settings.socialLinks.map((link) => <> · <a href={stegaClean(link.url)} target="_blank" rel="noopener noreferrer">{link.platform}</a></>)}
+  </p>
+</footer>
