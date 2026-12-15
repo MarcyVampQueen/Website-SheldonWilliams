@@ -15,6 +15,10 @@ export default defineConfig({
     structureTool({structure}),
     presentationTool({
       resolve,
+      allowOrigins: [
+        'http://localhost:4321',
+        'https://sanity-content-website-themovementproject.savannahcordry.workers.dev',
+      ],
       previewUrl: {
         initial: process.env.SANITY_STUDIO_PREVIEW_URL || 'http://localhost:4321',
         previewMode: {enable: '/api/draft-mode/enable'},
