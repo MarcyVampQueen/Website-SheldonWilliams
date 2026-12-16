@@ -1,6 +1,6 @@
 # Deployment Guide
 
-The migrated site deploys as a static Astro build on Cloudflare Pages. The legacy AWS Terraform configuration has been removed from this repository; removing it does not remove any existing AWS resources.
+The site deploys as a static Astro build on a Cloudflare Worker. The legacy AWS Terraform configuration has been removed from this repository; removing it does not remove any existing AWS resources.
 
 ## 1. Prepare Sanity
 
@@ -8,13 +8,13 @@ The migrated site deploys as a static Astro build on Cloudflare Pages. The legac
 2. Configure `studio/.env.local` with the project ID and dataset.
 3. Install Studio dependencies, run `npm run schemas:deploy`, and import the contents from `studio/initial-content.json` using the local seed script.
 4. Publish the required singleton documents and collection content.
-5. Deploy the Studio with `npm run deploy` when ready.
+5. Deploy the Studio with `npm run deploy` from the `studio/` directory when ready.
 
 The published dataset should contain only content intended to appear on the website and must allow published-content reads for the static build. The public website has no Sanity token; never put a write token or private read token in a `PUBLIC_` variable.
 
-## 2. Configure Cloudflare Pages
+## 2. Configure Cloudflare
 
-Connect the repository to a Cloudflare Pages project with:
+Connect the repository to the Cloudflare Worker build with:
 
 - **Root directory:** `/`
 - **Build command:** `npm run build`
@@ -32,11 +32,17 @@ Set these build environment variables for production and preview builds:
 
 No Sanity token is needed for the public published-content build. Do not add Sanity tokens or the Cloudflare deploy-hook URL to the repository or expose them through `PUBLIC_` variables.
 
-Cloudflare Pages builds and deploys code changes from the connected Git repository. This repository no longer has a GitHub Actions workflow; before pushing, run `npm run check && npm run build` and `npm --prefix studio run check && npm --prefix studio run build`.
+Cloudflare builds and deploys code changes from the connected Git repository. This repository no longer has a GitHub Actions workflow. For a guarded release from `master`, stage the intended files and run:
+
+```sh
+npm run deploy -- "Describe the change"
+```
+
+This validates the site and Studio, deploys Sanity first, commits the staged files, and then pushes `master`. Cloudflare deploys the new commit after the push.
 
 ## 3. Deploy the Studio Presentation Preview
 
-The Presentation tool uses a named server-rendered Cloudflare Preview instead of Cloudflare Pages. This keeps draft access separate from the static public site.
+The Presentation tool uses a named server-rendered Cloudflare Preview. This keeps draft access separate from the static public site.
 
 1. Create a server-only Sanity API token with Viewer permissions and place it only in local `.dev.vars` as `SANITY_API_READ_TOKEN`.
 2. Ensure the Worker Preview origin is allowed by Sanity CORS with credentials.
@@ -49,11 +55,11 @@ The Presentation tool uses a named server-rendered Cloudflare Preview instead of
    ```
 
 4. Set `SANITY_STUDIO_PREVIEW_URL` to the resulting Preview URL, then rebuild and deploy the Studio.
-5. Redeploy the named Preview after preview integration changes. Public content publishing continues to rebuild only the static Pages site.
+5. Redeploy the named Preview after preview integration changes. Public content publishing continues to rebuild only the static public site.
 
 ## 4. Rebuild on content publishing
 
-1. Create a Cloudflare Pages Deploy Hook for the production branch.
+1. Create a Cloudflare deploy hook for the production branch.
 2. Configure a Sanity webhook to call that hook when published documents in the production dataset change.
 3. Keep the unique Deploy Hook URL only in Sanity's webhook configuration.
 4. Publish a small content edit and verify Cloudflare completes a new Astro build.

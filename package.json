@@ -7,10 +7,12 @@
   },
   "scripts": {
     "dev": "astro dev",
+    "dev:all": "node scripts/dev.mjs",
     "build": "astro build",
     "build:content-preview": "SANITY_PREVIEW_BUILD=true astro build",
     "preview": "astro preview",
-    "check": "astro check"
+    "check": "astro check",
+    "deploy": "node scripts/deploy.mjs"
   },
   "dependencies": {
     "@astrojs/cloudflare": "^15.0.0",
