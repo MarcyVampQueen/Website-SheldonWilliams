@@ -1,5 +1,4 @@
 import {aboutPage} from './documents/about-page'
-import {classOffering} from './documents/class-offering'
 import {classOfferingsPage} from './documents/class-offerings-page'
 import {customRoutinePage} from './documents/custom-routine-page'
 import {deskDecompressPage} from './documents/desk-decompress-page'
@@ -32,7 +31,6 @@ export const schemaTypes = [
   introSessionPage,
   customRoutinePage,
   deskDecompressPage,
-  classOffering,
   pricingOption,
   testimonial,
 ]

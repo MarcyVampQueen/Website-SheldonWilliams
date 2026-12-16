@@ -1,19 +1,14 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro'
 import {stegaClean} from '@sanity/client/stega'
-import {fetchRequired, paragraphs} from '../lib/content'
-import {CLASS_OFFERINGS_PAGE_QUERY, CLASS_OFFERINGS_QUERY, GROUP_PRICING_OPTIONS_QUERY} from '../lib/queries'
-import type {ClassOffering, ClassOfferingsPage, PricingOption} from '../lib/types'
+import {fetchRequired} from '../lib/content'
+import {CLASS_OFFERINGS_PAGE_QUERY, GROUP_PRICING_OPTIONS_QUERY} from '../lib/queries'
+import type {ClassOfferingsPage, PricingOption} from '../lib/types'
 
-const [page, classes, packs] = await Promise.all([
+const [page, packs] = await Promise.all([
   fetchRequired<ClassOfferingsPage>(
     CLASS_OFFERINGS_PAGE_QUERY,
     'Class Offerings Page',
-    Astro.locals.draftMode,
-  ),
-  fetchRequired<ClassOffering[]>(
-    CLASS_OFFERINGS_QUERY,
-    'Class Offerings',
     Astro.locals.draftMode,
   ),
   fetchRequired<PricingOption[]>(
@@ -42,25 +37,6 @@ const [page, classes, packs] = await Promise.all([
         <div class="button-row">
           <a class="btn btn--light" href={stegaClean(page.scheduleUrl)}>{page.scheduleButtonText} ↗</a>
           <a class="btn btn--outline" href={stegaClean(page.trialOfferUrl)}>{page.trialOfferLabel} ↗</a>
-        </div>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="page-wrap">
-        <div class="section-heading">
-          <p class="eyebrow">{page.scheduleEyebrow}</p>
-          <h2>{page.scheduleHeading}</h2>
-        </div>
-        <div class="detail-grid">
-          {classes.map((classOffering) => (
-            <article class={`detail-card${classOffering.featured ? ' detail-card--feature' : ''}`}>
-              <span class="service-index">{classOffering.schedule}</span>
-              <h2>{classOffering.title}</h2>
-              <p><b>{classOffering.subtitle}</b></p>
-              {paragraphs(classOffering.description).map((paragraph) => <p>{paragraph}</p>)}
-            </article>
-          ))}
         </div>
       </div>
     </section>

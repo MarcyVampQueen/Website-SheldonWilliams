@@ -120,8 +120,6 @@ export const CLASS_OFFERINGS_PAGE_QUERY = defineQuery(`
     trialOfferUrl,
     scheduleButtonText,
     scheduleUrl,
-    scheduleEyebrow,
-    scheduleHeading,
     locationLabel,
     locationUrl,
     packsHeading,
@@ -195,16 +193,6 @@ export const DESK_DECOMPRESS_PAGE_QUERY = defineQuery(`
     priceText,
     primaryCtaLabel,
     secondaryCtaLabel
-  }
-`)
-
-export const CLASS_OFFERINGS_QUERY = defineQuery(`
-  *[_type == "classOffering"] | order(sortOrder asc) {
-    title,
-    schedule,
-    subtitle,
-    description,
-    featured
   }
 `)
 

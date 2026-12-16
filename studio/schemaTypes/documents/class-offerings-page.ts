@@ -24,8 +24,6 @@ export const classOfferingsPage = defineType({
       type: 'url',
       validation: (rule) => rule.uri({scheme: ['https']}),
     }),
-    defineField({name: 'scheduleEyebrow', title: 'Schedule Section Eyebrow', type: 'string'}),
-    defineField({name: 'scheduleHeading', type: 'string'}),
     defineField({name: 'locationLabel', title: 'Location Name', type: 'string'}),
     defineField({
       name: 'locationUrl',

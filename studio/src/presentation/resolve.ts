@@ -34,14 +34,6 @@ export const resolve: PresentationPluginOptions['resolve'] = {
         ],
       }),
     }),
-    classOffering: defineLocations({
-      select: {title: 'title'},
-      resolve: (doc) => ({
-        locations: [
-          {title: doc?.title || 'Class offering', href: '/class-offerings.html'},
-        ],
-      }),
-    }),
     pricingOption: defineLocations({
       select: {title: 'title'},
       resolve: (doc) => ({

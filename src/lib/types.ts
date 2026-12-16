@@ -102,8 +102,6 @@ export interface ClassOfferingsPage extends ContentPage {
   trialOfferUrl: string
   scheduleButtonText: string
   scheduleUrl: string
-  scheduleEyebrow: string
-  scheduleHeading: string
   locationLabel: string
   locationUrl: string
   packsHeading: string
@@ -168,14 +166,6 @@ export interface DeskDecompressPage extends ContentPage {
   priceText: string
   primaryCtaLabel: string
   secondaryCtaLabel: string
-}
-
-export interface ClassOffering {
-  title: string
-  schedule: string
-  subtitle: string
-  description: string
-  featured: boolean
 }
 
 export interface PricingOption {
